@@ -7,7 +7,7 @@
   <description>HPM5300 device</description>
   <licenseText>
     /*
- * Copyright (c) 2021-2024 HPMicro
+ * Copyright (c) 2021-2026 HPMicro
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -746,9 +746,9 @@ Note: combinational interrupt is sensitive to environment noise</description>
           </fields>
         </register>
         <register>
-          <dim>127</dim>
+          <dim>72</dim>
           <dimIncrement>0x4</dimIncrement>
-          <dimIndex>PRIORITY1,PRIORITY2,PRIORITY3,PRIORITY4,PRIORITY5,PRIORITY6,PRIORITY7,PRIORITY8,PRIORITY9,PRIORITY10,PRIORITY11,PRIORITY12,PRIORITY13,PRIORITY14,PRIORITY15,PRIORITY16,PRIORITY17,PRIORITY18,PRIORITY19,PRIORITY20,PRIORITY21,PRIORITY22,PRIORITY23,PRIORITY24,PRIORITY25,PRIORITY26,PRIORITY27,PRIORITY28,PRIORITY29,PRIORITY30,PRIORITY31,PRIORITY32,PRIORITY33,PRIORITY34,PRIORITY35,PRIORITY36,PRIORITY37,PRIORITY38,PRIORITY39,PRIORITY40,PRIORITY41,PRIORITY42,PRIORITY43,PRIORITY44,PRIORITY45,PRIORITY46,PRIORITY47,PRIORITY48,PRIORITY49,PRIORITY50,PRIORITY51,PRIORITY52,PRIORITY53,PRIORITY54,PRIORITY55,PRIORITY56,PRIORITY57,PRIORITY58,PRIORITY59,PRIORITY60,PRIORITY61,PRIORITY62,PRIORITY63,PRIORITY64,PRIORITY65,PRIORITY66,PRIORITY67,PRIORITY68,PRIORITY69,PRIORITY70,PRIORITY71,PRIORITY72,PRIORITY73,PRIORITY74,PRIORITY75,PRIORITY76,PRIORITY77,PRIORITY78,PRIORITY79,PRIORITY80,PRIORITY81,PRIORITY82,PRIORITY83,PRIORITY84,PRIORITY85,PRIORITY86,PRIORITY87,PRIORITY88,PRIORITY89,PRIORITY90,PRIORITY91,PRIORITY92,PRIORITY93,PRIORITY94,PRIORITY95,PRIORITY96,PRIORITY97,PRIORITY98,PRIORITY99,PRIORITY100,PRIORITY101,PRIORITY102,PRIORITY103,PRIORITY104,PRIORITY105,PRIORITY106,PRIORITY107,PRIORITY108,PRIORITY109,PRIORITY110,PRIORITY111,PRIORITY112,PRIORITY113,PRIORITY114,PRIORITY115,PRIORITY116,PRIORITY117,PRIORITY118,PRIORITY119,PRIORITY120,PRIORITY121,PRIORITY122,PRIORITY123,PRIORITY124,PRIORITY125,PRIORITY126,PRIORITY127</dimIndex>
+          <dimIndex>PRIORITY1,PRIORITY2,PRIORITY3,PRIORITY4,PRIORITY5,PRIORITY6,PRIORITY7,PRIORITY8,PRIORITY9,PRIORITY10,PRIORITY11,PRIORITY12,PRIORITY13,PRIORITY14,PRIORITY15,PRIORITY16,PRIORITY17,PRIORITY18,PRIORITY19,PRIORITY20,PRIORITY21,PRIORITY22,PRIORITY23,PRIORITY24,PRIORITY25,PRIORITY26,PRIORITY27,PRIORITY28,PRIORITY29,PRIORITY30,PRIORITY31,PRIORITY32,PRIORITY33,PRIORITY34,PRIORITY35,PRIORITY36,PRIORITY37,PRIORITY38,PRIORITY39,PRIORITY40,PRIORITY41,PRIORITY42,PRIORITY43,PRIORITY44,PRIORITY45,PRIORITY46,PRIORITY47,PRIORITY48,PRIORITY49,PRIORITY50,PRIORITY51,PRIORITY52,PRIORITY53,PRIORITY54,PRIORITY55,PRIORITY56,PRIORITY57,PRIORITY58,PRIORITY59,PRIORITY60,PRIORITY61,PRIORITY62,PRIORITY63,PRIORITY64,PRIORITY65,PRIORITY66,PRIORITY67,PRIORITY68,PRIORITY69,PRIORITY70,PRIORITY71,PRIORITY72</dimIndex>
           <name>PRIORITY[%s]</name>
           <description>no description available</description>
           <addressOffset>0x4</addressOffset>
@@ -758,9 +758,9 @@ Note: combinational interrupt is sensitive to environment noise</description>
           <fields>
             <field>
               <name>PRIORITY</name>
-              <description>Interrupt source priority. The valid range of this field is 0-7.
+              <description>Interrupt source priority. The valid range of this field is 0-31.
 0: Never interrupt
-1-7: Interrupt source priority. The larger the value, the higher the priority.</description>
+1-31: Interrupt source priority. The larger the value, the higher the priority.</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
               <access>read-write</access>
@@ -863,9 +863,9 @@ Note: combinational interrupt is sensitive to environment noise</description>
           <description>no description available</description>
           <addressOffset>0x2000</addressOffset>
           <register>
-            <dim>4</dim>
+            <dim>6</dim>
             <dimIncrement>0x4</dimIncrement>
-            <dimIndex>INTEN0,INTEN1,INTEN2,INTEN3</dimIndex>
+            <dimIndex>INTEN0,INTEN1,INTEN2,INTEN3,INTEN4,INTEN5</dimIndex>
             <name>INTEN[%s]</name>
             <description>no description available</description>
             <addressOffset>0x0</addressOffset>
@@ -1613,7 +1613,7 @@ User should set this bit before set CMPEN to 1.</description>
               <description>set this bitfield to trigger software counter sync event</description>
               <bitOffset>0</bitOffset>
               <bitWidth>4</bitWidth>
-              <access>read-write</access>
+              <access>write-only</access>
             </field>
           </fields>
         </register>
@@ -1899,7 +1899,7 @@ OSC&lt;=8: The over-sample ratio is 8
           <addressOffset>0x18</addressOffset>
           <size>32</size>
           <resetValue>0x00000000</resetValue>
-          <resetMask>0x008F0FFF</resetMask>
+          <resetMask>0x009F1FFF</resetMask>
           <fields>
             <field>
               <name>FIFOT4EN</name>
@@ -1911,17 +1911,17 @@ clr to use 2bit(TFIFOT and RFIFOT)</description>
             </field>
             <field>
               <name>TFIFOT4</name>
-              <description>txfifo threshold(0 for 1byte, 0xF for 16bytes), uart will send tx_dma_req when data in fifo is less than threshold.</description>
+              <description>txfifo threshold(0 for 1byte, 0xF for 32bytes), uart will send tx_dma_req when data in fifo is less than threshold.</description>
               <bitOffset>16</bitOffset>
-              <bitWidth>4</bitWidth>
+              <bitWidth>5</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>RFIFOT4</name>
-              <description>rxfifo threshold(0 for 1byte, 0xF for 16bytes).
+              <description>rxfifo threshold(0 for 1byte, 0xF for 32bytes).
 Uart will send rx_dma_req if data in fifo reachs the threshold, also will set the rxdata irq if enabled</description>
               <bitOffset>8</bitOffset>
-              <bitWidth>4</bitWidth>
+              <bitWidth>5</bitWidth>
               <access>read-write</access>
             </field>
             <field>
@@ -2242,14 +2242,14 @@ Register (FIFOE) is set to 1.</description>
           <fields>
             <field>
               <name>RFIFOT</name>
-              <description>Receiver FIFO trigger level</description>
+              <description>Receiver FIFO trigger level(0 for 1byte, 0x3 for 4bytes). Uart will send rx_dma_req if data in fifo reachs the threshold</description>
               <bitOffset>6</bitOffset>
               <bitWidth>2</bitWidth>
               <access>write-only</access>
             </field>
             <field>
               <name>TFIFOT</name>
-              <description>Transmitter FIFO trigger level</description>
+              <description>Transmitter FIFO trigger level(0 for 1byte, 0x3 for 4bytes), uart will send tx_dma_req when data in fifo is less than threshold.</description>
               <bitOffset>4</bitOffset>
               <bitWidth>2</bitWidth>
               <access>write-only</access>
@@ -3633,7 +3633,7 @@ If more data is written to the TX FIFO than the write transfer count (WrTranCnt)
           <fields>
             <field>
               <name>CS_EN</name>
-              <description>No description available</description>
+              <description>Enable the selection of slave units. Each bit controls a slave selection signal.</description>
               <bitOffset>24</bitOffset>
               <bitWidth>4</bitWidth>
               <access>read-write</access>
@@ -3671,7 +3671,8 @@ The RXFIFOInt interrupt or DMA request would be issued for consuming the RX FIFO
             <field>
               <name>TXFIFORST</name>
               <description>Transmit FIFO reset
-Write 1 to reset. It is automatically cleared to 0 after the reset operation completes.</description>
+Write 1 to reset. It is automatically cleared to 0 after the reset operation completes.
+When this bit is set to 1, it is necessary to first poll this bit to ensure it is 0 before proceeding with the operation. Otherwise, subsequent operations may encounter abnormalities.</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -3679,7 +3680,8 @@ Write 1 to reset. It is automatically cleared to 0 after the reset operation com
             <field>
               <name>RXFIFORST</name>
               <description>Receive FIFO reset
-Write 1 to reset. It is automatically cleared to 0 after the reset operation completes.</description>
+Write 1 to reset. It is automatically cleared to 0 after the reset operation completes.
+When this bit is set to 1, it is necessary to first poll this bit to ensure it is 0 before proceeding with the operation. Otherwise, subsequent operations may encounter abnormalities.</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -3687,7 +3689,8 @@ Write 1 to reset. It is automatically cleared to 0 after the reset operation com
             <field>
               <name>SPIRST</name>
               <description>SPI reset
-Write 1 to reset. It is automatically cleared to 0 after the reset operation completes.</description>
+Write 1 to reset. It is automatically cleared to 0 after the reset operation completes.
+When this bit is set to 1, it is necessary to first poll this bit to ensure it is 0 before proceeding with the operation. Otherwise, subsequent operations may encounter abnormalities.</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -5049,7 +5052,7 @@ Note: Parity check is required once writing to this register. The result should 
           <addressOffset>0x0</addressOffset>
           <size>32</size>
           <resetValue>0x00000000</resetValue>
-          <resetMask>0x2FE2F03F</resetMask>
+          <resetMask>0x2FE0F03F</resetMask>
           <fields>
             <field>
               <name>CLK_SEL</name>
@@ -5091,13 +5094,6 @@ Note: Parity check is required once writing to this register. The result should 
 Once the lock mechanism takes effect, the CTRL0, CTRL1, timeout int register, timeout rst register, needs unlock before re-config them.
 The register update needs to be finished in the required period defined by UPD_OT_TIME register</description>
               <bitOffset>21</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>OT_SELF_CLEAR</name>
-              <description>overtime reset can be self released after 32 function cycles</description>
-              <bitOffset>17</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
@@ -6068,13 +6064,13 @@ This address must be aligned to the destination transfer size; otherwise the err
             <addressOffset>0x18</addressOffset>
             <size>32</size>
             <resetValue>0x00000000</resetValue>
-            <resetMask>0xFFFFFFF8</resetMask>
+            <resetMask>0xFFFFFFE0</resetMask>
             <fields>
               <field>
                 <name>LLPOINTERL</name>
-                <description>Low part of the pointer to the next descriptor. The pointer must be double word aligned.</description>
-                <bitOffset>3</bitOffset>
-                <bitWidth>29</bitWidth>
+                <description>Low part of the pointer to the next descriptor. The pointer must be 32byte aligned.</description>
+                <bitOffset>5</bitOffset>
+                <bitWidth>27</bitWidth>
                 <access>read-write</access>
               </field>
             </fields>
@@ -6141,6 +6137,554 @@ bit2: 1, invisible to cpu0 fast gpio; 0: visible to cpu0 fast gpio</description>
             </fields>
           </register>
         </cluster>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>SYNT</name>
+      <description>SYNT</description>
+      <groupName>SYNT</groupName>
+      <baseAddress>0xf0328000</baseAddress>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0x30</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <name>gcr</name>
+          <description>Global control register</description>
+          <addressOffset>0x0</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xF0000037</resetMask>
+          <fields>
+            <field>
+              <name>TIMESTAMP_INC_NEW</name>
+              <description>set to increase the timesamp with new value, auto clr</description>
+              <bitOffset>31</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>TIMESTAMP_DEC_NEW</name>
+              <description>set to decrease the timesamp with new value, auto clr</description>
+              <bitOffset>30</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>TIMESTAMP_SET_NEW</name>
+              <description>set  the timesamp to new value, auto clr</description>
+              <bitOffset>29</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>TIMESTAMP_RESET</name>
+              <description>reset timesamp  to 0, auto clr</description>
+              <bitOffset>28</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>write-only</access>
+            </field>
+            <field>
+              <name>TIMESTAMP_DEBUG_EN</name>
+              <description>set to enable cpu_debug_mode to stop the timesamp</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>TIMESTAMP_ENABLE</name>
+              <description>set to enable the timesamp , clr to stop</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>COUNTER_DEBUG_EN</name>
+              <description>set to enable cpu_debug_mode to stop the counter</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>CRST</name>
+              <description>1- Reset counter</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>CEN</name>
+              <description>1- Enable counter</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>rld</name>
+          <description>Counter reload register</description>
+          <addressOffset>0x4</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>RLD</name>
+              <description>counter reload value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>timestamp_new</name>
+          <description>timestamp new value register</description>
+          <addressOffset>0x8</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>VALUE</name>
+              <description>new value for timesamp , can be used as set/inc/dec</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>cnt</name>
+          <description>Counter</description>
+          <addressOffset>0xc</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>CNT</name>
+              <description>counter</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>timestamp_sav</name>
+          <description>timestamp trig save value</description>
+          <addressOffset>0x10</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>VALUE</name>
+              <description>use the trigger to save timesamp  here</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>timestamp_cur</name>
+          <description>timestamp read value</description>
+          <addressOffset>0x14</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>VALUE</name>
+              <description>current timesamp  value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>4</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0,1,2,3</dimIndex>
+          <name>CMP[%s]</name>
+          <description>no description available</description>
+          <addressOffset>0x20</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>CMP</name>
+              <description>comparator value, the output will assert when counter count to this value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+      </registers>
+    </peripheral>
+    <peripheral>
+      <name>TRGM0</name>
+      <description>TRGM0</description>
+      <groupName>TRGM</groupName>
+      <baseAddress>0xf033c000</baseAddress>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0x634</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <registers>
+        <register>
+          <dim>28</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>PWM0_IN0,PWM0_IN1,PWM0_IN2,PWM0_IN3,PWM0_IN4,PWM0_IN5,PWM0_IN6,PWM0_IN7,PWM1_IN0,PWM1_IN1,PWM1_IN2,PWM1_IN3,PWM1_IN4,PWM1_IN5,PWM1_IN6,PWM1_IN7,TRGM_P_00,TRGM_P_01,TRGM_P_02,TRGM_P_03,TRGM_P_04,TRGM_P_05,TRGM_P_06,TRGM_P_07,PWM0_FAULT0,PWM0_FAULT1,PWM1_FAULT0,PWM1_FAULT1</dimIndex>
+          <name>FILTCFG[%s]</name>
+          <description>no description available</description>
+          <addressOffset>0x0</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0x0001FFFF</resetMask>
+          <fields>
+            <field>
+              <name>OUTINV</name>
+              <description>1- Filter will invert the output
+0- Filter will not invert the output</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>MODE</name>
+              <description>This bitfields defines the filter mode
+000-bypass;
+100-rapid change mode;
+101-delay filter mode;
+110-stalbe low mode;
+111-stable high mode</description>
+              <bitOffset>13</bitOffset>
+              <bitWidth>3</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SYNCEN</name>
+              <description>set to enable sychronization input signal with TRGM clock</description>
+              <bitOffset>12</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>FILTLEN_SHIFT</name>
+              <description>No description available</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>3</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>FILTLEN_BASE</name>
+              <description>This bitfields defines the filter counter length.</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>9</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>137</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>MOT2OPAMP0_0,MOT2OPAMP0_1,MOT2OPAMP0_2,MOT2OPAMP0_3,MOT2OPAMP0_4,MOT2OPAMP0_5,MOT2OPAMP0_6,MOT2OPAMP0_7,MOT2OPAMP1_0,MOT2OPAMP1_1,MOT2OPAMP1_2,MOT2OPAMP1_3,MOT2OPAMP1_4,MOT2OPAMP1_5,MOT2OPAMP1_6,MOT2OPAMP1_7,GPTMR0_IN2,GPTMR0_IN3,GPTMR0_SYNCI,GPTMR1_IN2,GPTMR1_IN3,GPTMR1_SYNCI,GPTMR2_IN2,GPTMR2_IN3,GPTMR2_SYNCI,GPTMR3_IN2,GPTMR3_IN3,GPTMR3_SYNCI,ACMP_CH0_WIN,ACMP_CH1_WIN,DAC0_BUFTRG,DAC1_BUFTRG,ADC0_STRGI,ADC1_STRGI,ADCx_PTRGI0A,ADCx_PTRGI0B,ADCx_PTRGI0C,ADCx_PTRGI1A,ADCx_PTRGI1B,ADCx_PTRGI1C,ADCx_PTRGI2A,ADCx_PTRGI2B,ADCx_PTRGI2C,ADCx_PTRGI3A,ADCx_PTRGI3B,ADCx_PTRGI3C,CAN_PTPC0_CAP,CAN_PTPC1_CAP,QEO0_TRIG_IN0,QEO0_TRIG_IN1,QEO1_TRIG_IN0,QEO1_TRIG_IN1,SEI_TRIG_IN0,SEI_TRIG_IN1,SEI_TRIG_IN2,SEI_TRIG_IN3,SEI_TRIG_IN4,SEI_TRIG_IN5,SEI_TRIG_IN6,SEI_TRIG_IN7,MMC0_TRIG_IN0,MMC0_TRIG_IN1,MMC1_TRIG_IN0,MMC1_TRIG_IN1,PLB_IN_00,PLB_IN_01,PLB_IN_02,PLB_IN_03,PLB_IN_04,PLB_IN_05,PLB_IN_06,PLB_IN_07,PLB_IN_08,PLB_IN_09,PLB_IN_10,PLB_IN_11,PLB_IN_12,PLB_IN_13,PLB_IN_14,PLB_IN_15,PLB_IN_16,PLB_IN_17,PLB_IN_18,PLB_IN_19,PLB_IN_20,PLB_IN_21,PLB_IN_22,PLB_IN_23,PLB_IN_24,PLB_IN_25,PLB_IN_26,PLB_IN_27,PLB_IN_28,PLB_IN_29,PLB_IN_30,PLB_IN_31,TRGM_P_00,TRGM_P_01,TRGM_P_02,TRGM_P_03,TRGM_P_04,TRGM_P_05,TRGM_P_06,TRGM_P_07,PWM_IN8,PWM_IN9,PWM_IN10,PWM_IN11,PWM_IN12,PWM_IN13,PWM_IN14,PWM_IN15,PWM0_FRCI,PWM0_FRCSYNCI,PWM0_SYNCI,PWM0_SHRLDSYNCI,PWM0_FAULTI0,PWM0_FAULTI1,PWM1_FRCI,PWM1_FRCSYNCI,PWM1_SYNCI,PWM1_SHRLDSYNCI,PWM1_FAULTI0,PWM1_FAULTI1,RDC_TRIG_IN0,RDC_TRIG_IN1,SYNCTIMER_TRIG,QEI0_TRIG_IN,QEI1_TRIG_IN,QEI0_PAUSE,QEI1_PAUSE,UART_TRIG0,UART_TRIG1,TRGM_IRQ0,TRGM_IRQ1,TRGM_DMA0,TRGM_DMA1</dimIndex>
+          <name>TRGOCFG[%s]</name>
+          <description>no description available</description>
+          <addressOffset>0x100</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0x00000E7F</resetMask>
+          <fields>
+            <field>
+              <name>OUTINV</name>
+              <description>1- Invert the output</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>FEDG2PEN</name>
+              <description>1- The selected input signal falling edge will be convert to an pulse on output. The output pulse can be stably used within the motor control system. When connecting the signal outside the motor system, due to the asynchronization of the clock systems, the clock frequency and signal active length need to be considered.</description>
+              <bitOffset>10</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>REDG2PEN</name>
+              <description>1- The selected input signal rising edge will be convert to an pulse on output. The output pulse can be stably used within the motor control system. When connecting the signal outside the motor system, due to the asynchronization of the clock systems, the clock frequency and signal active length need to be considered.</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>TRIGOSEL</name>
+              <description>This bitfield selects one of the TRGM inputs as output.</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>7</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>8</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0,1,2,3,4,5,6,7</dimIndex>
+          <name>DMACFG[%s]</name>
+          <description>no description available</description>
+          <addressOffset>0x400</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0x8000003F</resetMask>
+          <fields>
+            <field>
+              <name>DMAMUX_EN</name>
+              <description>No description available</description>
+              <bitOffset>31</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>DMASRCSEL</name>
+              <description>This field selects one of the DMA requests as the DMA request output.</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>6</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>GCR</name>
+          <description>General Control Register</description>
+          <addressOffset>0x500</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0x000000FF</resetMask>
+          <fields>
+            <field>
+              <name>TRGOPEN</name>
+              <description>The bitfield enable the TRGM outputs.</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>ADC_MATRIX_SEL</name>
+          <description>adc matrix select register</description>
+          <addressOffset>0x510</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>QEI1_ADC1_SEL</name>
+              <description>0-adc0;  1-adc1;  2-rdc_adc0; 3-rdc_adc1;
+bit7 is used to invert adc_value;
+others reserved</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>QEI1_ADC0_SEL</name>
+              <description>No description available</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>QEI0_ADC1_SEL</name>
+              <description>No description available</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>QEI0_ADC0_SEL</name>
+              <description>No description available</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>DAC_MATRIX_SEL</name>
+          <description>dac matrix select register</description>
+          <addressOffset>0x514</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>DAC1_DAC_SEL</name>
+              <description>0-qeo0_dac0;   1-qeo0_dac1;  2-qeo0_dac2;
+3-qeo1_dac0;   4-qeo1_dac1;  5-qeo1_dac2;
+6-rdc_dac0;      7-rdc_dac1;
+bit7 is used to invert dac_value;
+others reserved</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>DAC0_DAC_SEL</name>
+              <description>No description available</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>ACMP1_DAC_SEL</name>
+              <description>No description available</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>ACMP0_DAC_SEL</name>
+              <description>No description available</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>POS_MATRIX_SEL0</name>
+          <description>position matrix select register0</description>
+          <addressOffset>0x518</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>MMC1_POSIN_SEL</name>
+              <description>0-sei_pos_out0;       1-sei_pos_out1;
+2-qei0_pos;             3-qei1_pos;
+4-mmc0_pos_out0;  5-mmc0_pos_out1;
+6-mmc1_pos_out0;  7-mmc1_pos_out1;
+bit7 is used to invert position value;
+ others reserved</description>
+              <bitOffset>24</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>MMC0_POSIN_SEL</name>
+              <description>No description available</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SEI_POSIN1_SEL</name>
+              <description>No description available</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>SEI_POSIN0_SEL</name>
+              <description>No description available</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>POS_MATRIX_SEL1</name>
+          <description>position matrix select register1</description>
+          <addressOffset>0x51c</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0x0000FFFF</resetMask>
+          <fields>
+            <field>
+              <name>QEO1_POS_SEL</name>
+              <description>No description available</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>QEO0_POS_SEL</name>
+              <description>No description available</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+              <access>read-write</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>4</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0,1,2,3</dimIndex>
+          <name>TRGM_IN[%s]</name>
+          <description>no description available</description>
+          <addressOffset>0x600</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>TRGM_IN</name>
+              <description>mmc1_trig_out[1:0], mmc0_trig_out[1:0],sync_pulse[3:0],moto_gpio_in_sync[7:0],//31:16
+ gtmr3_to_motor_sync[1:0],gtmr2_to_motor_sync[1:0],gtmr1_to_motor_sync[1:0],gtmr0_to_motor_sync[1:0],  //15:8
+ acmp_out_sync[1:0],can2mot_event_sync[1:0],usb0_sof_tog_sync,pwm_debug,1'b1,1'b0       //7:0</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <dim>5</dim>
+          <dimIncrement>0x4</dimIncrement>
+          <dimIndex>0,1,2,3,4</dimIndex>
+          <name>TRGM_OUT[%s]</name>
+          <description>no description available</description>
+          <addressOffset>0x620</addressOffset>
+          <size>32</size>
+          <resetValue>0x00000000</resetValue>
+          <resetMask>0xFFFFFFFF</resetMask>
+          <fields>
+            <field>
+              <name>TRGM_OUT</name>
+              <description>motor_to_opamp0[7:0]     = trig_mux_out[7:0];
+motor_to_opamp1[7:0]     = trig_mux_out[15:8];
+motor_to_gtmr0_capt[1:0] = trig_mux_out[17:16];
+motor_to_gtmr0_sync      = trig_mux_out[18];
+motor_to_gtmr1_capt[1:0] = trig_mux_out[20:19];
+motor_to_gtmr1_sync      = trig_mux_out[21];
+motor_to_gtmr2_capt[1:0] = trig_mux_out[23:22];
+motor_to_gtmr2_sync      = trig_mux_out[24];
+motor_to_gtmr3_capt[1:0] = trig_mux_out[26:25];
+motor_to_gtmr3_sync      = trig_mux_out[27];
+acmp_window[1:0]         = trig_mux_out[29:28];
+dac0_buf_trigger         = trig_mux_out[30];
+dac1_buf_trigger         = trig_mux_out[31];
+dac0_step_trigger[3:0]   = {trig_mux_out[24:22],trig_mux_out[30]};//use same buf_trig, and gtmr2
+dac1_step_trigger[3:0]   = {trig_mux_out[27:25],trig_mux_out[31]}; //use same buf_trig, and gtmr3</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+              <access>read-only</access>
+            </field>
+          </fields>
+        </register>
       </registers>
     </peripheral>
     <peripheral>
@@ -6443,7 +6987,8 @@ This field is set to 3h in all controller core.</description>
               <name>IAA</name>
               <description>IAA
 Interrupt on Async Advance Doorbell - Read/Write.
-This bit is used as a doorbell by software to tell the host controller to issue an interrupt the next time it advances asynchronous schedule. Software must write a 1 to this bit to ring the doorbell.
+This bit is used as a doorbell by software to tell the host controller to issue an interrupt the next time it advances asynchronous schedule.
+ Software must write a 1 to this bit to ring the doorbell.
 When the host controller has evicted all appropriate cached schedule states,
 it sets the Interrupt on Async Advance status bit in the USBSTS register.
 If the Interrupt on Sync Advance Enable bit in the USBINTR register is one, then the host controller will assert an interrupt at the next interrupt threshold.
@@ -6492,7 +7037,8 @@ See description at bit 15</description>
               <name>RST</name>
               <description>RST
 Controller Reset (RESET) - Read/Write. Software uses this bit to reset the controller.
-This bit is set to zero by the Host/Device Controller when the reset process is complete. Software cannot terminate the reset process early by writing a zero to this register.
+This bit is set to zero by the Host/Device Controller when the reset process is complete.
+Software cannot terminate the reset process early by writing a zero to this register.
 Host operation mode:
 When software writes a one to this bit, the Controller resets its internal pipelines, timers, counters, state machines etc. to their initial value.
 Any transaction currently in progress on USB is immediately terminated. A USB reset is not driven on downstream ports.
@@ -6501,7 +7047,8 @@ Attempting to reset an actively running host controller will result in undefined
 Device operation mode:
 When software writes a one to this bit, the Controller resets its internal pipelines, timers, counters, state machines etc. to their initial value.
 Writing a one to this bit when the device is in the attached state is not recommended, because the effect on an attached host is undefined.
-In order to ensure that the device is not in an attached state before initiating a device controller reset, all primed endpoints should be flushed and the USBCMD Run/Stop bit should be set to 0.</description>
+In order to ensure that the device is not in an attached state before initiating a device controller reset,
+ all primed endpoints should be flushed and the USBCMD Run/Stop bit should be set to 0.</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -6593,7 +7140,8 @@ when all Enabled TX/RX Endpoint NAK bits are cleared.</description>
               <description>AS
 Asynchronous Schedule Status - Read Only.
 This bit reports the current real status of the Asynchronous Schedule. When set to zero the asynchronous schedule status is disabled and if set to one the status is enabled.
-The Host Controller is not required to immediately disable or enable the Asynchronous Schedule when software transitions the Asynchronous Schedule Enable bit in the USBCMD register.
+The Host Controller is not required to immediately disable or enable the Asynchronous Schedule
+ when software transitions the Asynchronous Schedule Enable bit in the USBCMD register.
 When this bit and the Asynchronous Schedule Enable bit are the same value, the Asynchronous Schedule is either enabled (1) or disabled (0).
 Only used in the host operation mode.</description>
               <bitOffset>15</bitOffset>
@@ -6654,7 +7202,7 @@ Only used in device operation mode.</description>
 SOF Received - R/WC.
 When the device controller detects a Start Of (micro) Frame, this bit will be set to a one.
 When a SOF is extremely late, the device controller will automatically set this bit to indicate that an SOF was expected.
-Therefore, this bit will be set roughly every 1ms in device FS mode and every 125ms in HS mode and will be synchronized to the actual SOF that is received.
+Therefore, this bit will be set roughly every 1ms in device FS mode and every 125us in HS mode and will be synchronized to the actual SOF that is received.
 Because the device controller is initialized to FS before connect, this bit will be set at an interval of 1ms during the prelude to connect and chirp.
 In host mode, this bit will be set every 125us and can be used by host controller driver as a time base.
 Software writes a 1 to this bit to clear it.</description>
@@ -7374,8 +7922,10 @@ Bits [Port Enabled, Suspend] Port State
 When in suspend state, downstream propagation of data is blocked on this port, except for port reset.
 The blocking occurs at the end of the current transaction if a transaction was in progress when this bit was written to 1.
 In the suspend state, the port is sensitive to resume detection.
-Note that the bit status does not change until the port is suspended and that there may be a delay in suspending a port if there is a transaction currently in progress on the USB.
-The host controller will unconditionally set this bit to zero when software sets the Force Port Resume bit to zero. The host controller ignores a write of zero to this bit.
+Note that the bit status does not change until the port is suspended
+and that there may be a delay in suspending a port if there is a transaction currently in progress on the USB.
+The host controller will unconditionally set this bit to zero when software sets the Force Port Resume bit to zero.
+The host controller ignores a write of zero to this bit.
 If host software sets this bit to a one when the port is not enabled (that is, Port enabled bit is a zero) the results are undefined.
 This field is zero if Port Power(PORTSC1) is zero in host mode.
 In Device Mode: Read Only.
@@ -7389,12 +7939,14 @@ In device mode this bit is a read only status bit.</description>
               <description>FPR
 Force Port Resume -Read/Write. 1= Resume detected/driven on port. 0=No resume (K-state) detected driven on port. Default = 0.
 In Host Mode:
-Software sets this bit to one to drive resume signaling. The Host Controller sets this bit to one if a J-to-K transition is detected while the port is in the Suspend state.
+Software sets this bit to one to drive resume signaling.
+The Host Controller sets this bit to one if a J-to-K transition is detected while the port is in the Suspend state.
 When this bit transitions to a one because a J-to-K transition is detected, the Port Change Detect bit in the USBSTS register is also set to one.
 This bit will automatically change to zero after the resume sequence is complete.
 This behavior is different from EHCI where the host controller driver is required to set this bit to a zero after the resume duration is timed in the driver.
 Note that when the Host controller owns the port, the resume sequence follows the defined sequence documented in the USB Specification Revision 2.0.
-The resume signaling (Full-speed 'K') is driven on the port as long as this bit remains a one. This bit will remain a one until the port has switched to the high-speed idle.
+The resume signaling (Full-speed 'K') is driven on the port as long as this bit remains a one.
+This bit will remain a one until the port has switched to the high-speed idle.
 Writing a zero has no effect because the port controller will time the resume operation, clear the bit the port control state switches to HS or FS idle.
 This field is zero if Port Power(PORTSC1) is zero in host mode.
 This bit is not-EHCI compatible.
@@ -7449,7 +8001,8 @@ Port Enabled/Disabled-Read/Write. 1=Enable. 0=Disable. Default 0.
 In Host Mode:
 Ports can only be enabled by the host controller as a part of the reset and enable. Software cannot enable a port by writing a one to this field.
 Ports can be disabled by either a fault condition (disconnect event or other fault condition) or by the host software.
-Note that the bit status does not change until the port state actually changes. There may be a delay in disabling or enabling a port due to other host controller and bus events.
+Note that the bit status does not change until the port state actually changes.
+There may be a delay in disabling or enabling a port due to other host controller and bus events.
 When the port is disabled, (0b) downstream propagation of data is blocked except for reset.
 This field is zero if Port Power(PORTSC1) is zero in host mode.
 In Device Mode:
@@ -7627,11 +8180,14 @@ Setting this bit causes VBus to discharge through a resistor.</description>
               <description>SDIS
 Stream Disable Mode. (0 - Inactive [default]; 1 - Active)
 Device Mode: Setting to a '1' disables double priming on both RX and TX for low bandwidth systems.
-This mode ensures that when the RX and TX buffers are sufficient to contain an entire packet that the standard double buffering scheme is disabled to prevent overruns/underruns in bandwidth limited systems.
+This mode ensures that when the RX and TX buffers are sufficient to contain an entire packet
+that the standard double buffering scheme is disabled to prevent overruns/underruns in bandwidth limited systems.
 Note: In High Speed Mode, all packets received are responded to with a NYET handshake when stream disable is active.
 Host Mode: Setting to a '1' ensures that overruns/underruns of the latency FIFO are eliminated for low bandwidth systems
-where the RX and TX buffers are sufficient to contain the entire packet. Enabling stream disable also has the effect of ensuring the TX latency is filled to capacity before the packet is launched onto the USB.
-NOTE: Time duration to pre-fill the FIFO becomes significant when stream disable is active. See TXFILLTUNING and TXTTFILLTUNING [MPH Only] to characterize the adjustments needed for
+where the RX and TX buffers are sufficient to contain the entire packet.
+Enabling stream disable also has the effect of ensuring the TX latency is filled to capacity before the packet is launched onto the USB.
+NOTE: Time duration to pre-fill the FIFO becomes significant when stream disable is active.
+See TXFILLTUNING and TXTTFILLTUNING [MPH Only] to characterize the adjustments needed for
 the scheduler when using this feature.
 NOTE: The use of this feature substantially limits of the overall USB performance that can be achieved.</description>
               <bitOffset>4</bitOffset>
@@ -7729,7 +8285,8 @@ PETB[N] - Endpoint #N, N is in 0..7</description>
             <field>
               <name>PERB</name>
               <description>PERB
-Prime Endpoint Receive Buffer - R/WS. For each endpoint, a corresponding bit is used to request a buffer prepare for a receive operation for when a USB host initiates a USB OUT transaction.
+Prime Endpoint Receive Buffer - R/WS.
+For each endpoint, a corresponding bit is used to request a buffer prepare for a receive operation for when a USB host initiates a USB OUT transaction.
 Software should write a one to the corresponding bit whenever posting a new transfer descriptor to an endpoint queue head.
 Hardware automatically uses this bit to begin parsing for a new transfer descriptor from the queue head and prepare a receive buffer.
 Hardware clears this bit when the associated endpoint(s) is (are) successfully primed.
@@ -7825,8 +8382,10 @@ ERBR[N] - Endpoint #N, N is in 0..7</description>
             <field>
               <name>ETCE</name>
               <description>ETCE
-Endpoint Transmit Complete Event - R/WC. Each bit indicates a transmit event (IN/INTERRUPT) occurred and software should read the corresponding endpoint queue to determine the endpoint status.
-If the corresponding IOC bit is set in the Transfer Descriptor, then this bit is set simultaneously with the USBINT . Writing one clears the corresponding bit in this register.
+Endpoint Transmit Complete Event - R/WC. Each bit indicates a transmit event (IN/INTERRUPT) occurred,
+ and software should read the corresponding endpoint queue to determine the endpoint status.
+If the corresponding IOC bit is set in the Transfer Descriptor, then this bit is set simultaneously with the USBINT .
+Writing one clears the corresponding bit in this register.
 ETCE[N] - Endpoint #N, N is in 0..7</description>
               <bitOffset>16</bitOffset>
               <bitWidth>16</bitWidth>
@@ -7886,7 +8445,9 @@ TX Endpoint Type - Read/Write
 00 Control
 01 Isochronous
 10 Bulk
-11 Interrupt</description>
+11 Interrupt
+NOTE: when this TX endpoint type is set to none-Control type, must set RXT in same register to none-Control type also, even it's not enabled.
+(control endpoint must be existed with pair)</description>
               <bitOffset>18</bitOffset>
               <bitWidth>2</bitWidth>
               <access>read-write</access>
@@ -7902,7 +8463,8 @@ as a Control Endpoint and this bit will continue to be cleared by hardware until
 Software can write a one to this bit to force the endpoint to return a STALL handshake to the Host.
 This control will continue to STALL until this bit is either cleared by software or automatically cleared as above for control endpoints.
 NOTE: [CONTROL ENDPOINT TYPES ONLY]: there is a slight delay (50 clocks max) between the ENDPTSETUPSTAT begin cleared and hardware continuing to clear this bit.
-In most systems, it is unlikely the DCD software will observe this delay. However, should the DCD observe that the stall bit is not set after writing a one to it then follow this procedure:
+In most systems, it is unlikely the DCD software will observe this delay.
+However, should the DCD observe that the stall bit is not set after writing a one to it then follow this procedure:
 continually write this stall bit until it is set or until a new setup has been received by checking the associated endptsetupstat Bit.</description>
               <bitOffset>16</bitOffset>
               <bitWidth>1</bitWidth>
@@ -7934,10 +8496,12 @@ to synchronize the data PID's between the host and device.</description>
               <name>RXT</name>
               <description>RXT
 RX Endpoint Type - Read/Write
-00 Control
+00 Control(default)
 01 Isochronous
 10 Bulk
-11 Interrupt</description>
+11 Interrupt
+NOTE: when this RX endpoint type is set to none-Control type, must set TXT in same register to none-Control type also, even it's not enabled.
+(control endpoint must be existed with pair)</description>
               <bitOffset>2</bitOffset>
               <bitWidth>2</bitWidth>
               <access>read-write</access>
@@ -7976,84 +8540,108 @@ Bit.</description>
           <fields>
             <field>
               <name>OTG_WKDPDMCHG_EN</name>
-              <description>No description available</description>
+              <description>DP/DM wakeup enable
+when USB enters into low power mode(suspend), setting this bit to high, or VBUS is valid(after selected by otg_vbus_source_sel), will wakeup USB(exit suspend),
+and send wakeup interrupt if otg_wakeup_int_enable is set to high.
+this bit is only used in device mode.
+use WKDC/WKCN in PORTSC1 to enable DP/DM wakeup at host mode</description>
               <bitOffset>25</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>AUTORESUME_EN</name>
-              <description>No description available</description>
+              <description>auturesume enable
+used in host mode only, for response to device remote wakeup if PLL is not enabled in time.</description>
               <bitOffset>19</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_VBUS_WAKEUP_EN</name>
-              <description>No description available</description>
+              <description>vbus wakeup enable</description>
               <bitOffset>17</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_ID_WAKEUP_EN</name>
-              <description>No description available</description>
+              <description>ID wakeup enable</description>
               <bitOffset>16</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_VBUS_SOURCE_SEL</name>
-              <description>No description available</description>
+              <description>VBUS wakeup source select.
+0:  use vbus valid as wakeup source(&gt;4.2V);
+1:  use session valid as wakeup source(&gt; about 2.4V);</description>
               <bitOffset>13</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_UTMI_SUSPENDM_SW</name>
-              <description>default 0 for naneng usbphy</description>
+              <description>software usbphy suspend control.
+default 0 will suspend usbphy.
+user need to set this bit to 1 during usbphy initiallization
+NOTE:  make sure at least 1us between setting this bit and clear otg_utmi_reset_sw</description>
               <bitOffset>12</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_UTMI_RESET_SW</name>
-              <description>default 1 for naneng usbphy</description>
+              <description>software usbphy reset control.
+default 1 will let usbphy in reset state.
+user need to clr this bit to 0 during usbphy initiallization
+NOTE:  before clearing this bit, make sure at least 1us after setting otg_utmi_suspendm_sw.</description>
               <bitOffset>11</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_WAKEUP_INT_ENABLE</name>
-              <description>No description available</description>
+              <description>wakeup interrupt enable.
+when USB in suspend state(PORTSC1.PHCD is 1), user can close all PLL and external crystal, keep internal 24MHz osc active as wakeup clock.
+when receive wakeup event and related enable is set, an interrupt to CPU will be asserted if this bit is set.
+the interrupt status bit is located at TOP_STATUS.wakeup_int_status，user need clear this bit to 0 to clear the wakeup interrupt.</description>
               <bitOffset>10</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_POWER_MASK</name>
-              <description>No description available</description>
+              <description>USB*_PWR polarity control
+during host mode, user can config IOMUX to output USB*_PWR pin(which is from PORTSC1.PP), to control external VBUS on/off.
+this bit can control the polarity of external VBUS control logic active high or active low(default 0).
+user can also use a GPIO to control.</description>
               <bitOffset>9</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_OVER_CUR_POL</name>
-              <description>No description available</description>
+              <description>overcurrent polarity control.
+during host mode, user can config IOMUX to input USB*_OC as overcurrent status indication(generally come from VBUS control logic).
+this bit can control the polarity of overcurrent.
+0 for active high;
+1 for active low.</description>
               <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OTG_OVER_CUR_DIS</name>
-              <description>No description available</description>
+              <description>overcurrent disable.
+setting this bit to 1 can disable overcurrent function.</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>SER_MODE_SUSPEND_EN</name>
-              <description>for naneng usbphy, only switch to serial mode when suspend</description>
+              <description>setting this bit to 1.</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -8066,53 +8654,67 @@ Bit.</description>
           <addressOffset>0x210</addressOffset>
           <size>32</size>
           <resetValue>0x00000000</resetValue>
-          <resetMask>0x02007007</resetMask>
+          <resetMask>0x02007807</resetMask>
           <fields>
             <field>
               <name>GPIO_ID_SEL_N</name>
-              <description>No description available</description>
+              <description>ID selection
+USBPHY has ID pin, but it maybe not exist in some small package. user can use some GPIO(see pinmux for detail) as ID in these package if need ID functon.
+0:  use usbphy ID.
+1:  use GPIO ID(need config pinmux)</description>
               <bitOffset>25</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>ID_DIG_OVERRIDE</name>
-              <description>No description available</description>
+              <description>ID override value.
+use this register as ID value if  id_dig_override_en is set to 1.
+this feature is useful when external ID is not used.</description>
               <bitOffset>14</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>SESS_VALID_OVERRIDE</name>
-              <description>No description available</description>
+              <description>sess_valid override value.
+use this register as session valid value if sess_valid_override_enis set to 1.</description>
               <bitOffset>13</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>VBUS_VALID_OVERRIDE</name>
-              <description>No description available</description>
+              <description>vbus_valid override value.
+use this register as vbus valid value if vbus_valid_override_en is set to 1.</description>
               <bitOffset>12</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
+              <name>OP_MODE_SUSPENDM_ENJ</name>
+              <description>set op_mode to 2'b01 in suspend, for naneng usbphy</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
               <name>ID_DIG_OVERRIDE_EN</name>
-              <description>No description available</description>
+              <description>ID override enable</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>SESS_VALID_OVERRIDE_EN</name>
-              <description>No description available</description>
+              <description>SESS_VALID override enable</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>VBUS_VALID_OVERRIDE_EN</name>
-              <description>No description available</description>
+              <description>VBUS_VALID override enable</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -8129,14 +8731,18 @@ Bit.</description>
           <fields>
             <field>
               <name>UTMI_CFG_RST_N</name>
-              <description>No description available</description>
+              <description>usbphy config reset
+defult 0 for usbphy config in reset state.
+user need set it to 1 during usbphy initialization.</description>
               <bitOffset>20</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>UTMI_OTG_SUSPENDM</name>
-              <description>OTG suspend, not utmi_suspendm</description>
+              <description>OTG suspend, not utmi_suspendm.
+setting this bit also enable host high-speed disconnect detection logic(check DP/DM voltage at end of SOF, to determine whether 50Ohm are still there on DP/DM)
+should clear this bit before entering into suspend state(setting portsc.phcd), avoide unwanted glitch on vbus/sess_vld/sess_end</description>
               <bitOffset>1</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
@@ -8153,10 +8759,11 @@ Bit.</description>
           <fields>
             <field>
               <name>WAKEUP_INT_STATUS</name>
-              <description>No description available</description>
+              <description>wakeup interrupt status bit.
+NOTE: this bit is not write 1 clear. user need clear OTG_CTRL0.otg_wakeup_int_enable to clear wakeup interrupt.</description>
               <bitOffset>31</bitOffset>
               <bitWidth>1</bitWidth>
-              <access>read-write</access>
+              <access>read-only</access>
             </field>
           </fields>
         </register>
@@ -8170,403 +8777,53 @@ Bit.</description>
           <fields>
             <field>
               <name>UTMI_CLK_VALID</name>
-              <description>No description available</description>
+              <description>usbphy clock valid status bit.
+this bit is used to check whether usbphy is outputing valid UTMI clock.
+user need write 1 to clear it first, and read to check whether UTMI clock is valid.
+0 means no valid UTMI clock; 1 means there's valid UTMI clock.</description>
               <bitOffset>31</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>LINE_STATE</name>
-              <description>No description available</description>
+              <description>USB bus state.
+during full speed or low speed, bit7 is DM state, bit6 is DP state.
+during high speed, this filed only appeared whether in data transfer(Squelch), 00 means no data transfer, 01 means active data transfer</description>
               <bitOffset>6</bitOffset>
               <bitWidth>2</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>HOST_DISCONNECT</name>
-              <description>No description available</description>
+              <description>host disconnection status
+this bit is used only for host mode working at high speed.
+when high speed device connected, usb host can't use DP/DM status to detect device disconnection.
+usbphy will detect device disconnection at end of SOF(32-bit time), by check signal level(400mv or 800mv).
+this bit set to 1 means usbphy detect high speed device disconection.</description>
               <bitOffset>5</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>ID_DIG</name>
-              <description>No description available</description>
+              <description>usbphy ID pin state.</description>
               <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>UTMI_SESS_VALID</name>
-              <description>No description available</description>
+              <description>usbphy SESS_VALID state.</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>VBUS_VALID</name>
-              <description>No description available</description>
+              <description>usbphy VBUS_VALID state.</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-      </registers>
-    </peripheral>
-    <peripheral>
-      <name>SEC</name>
-      <description>SEC</description>
-      <groupName>SEC</groupName>
-      <baseAddress>0xf3044000</baseAddress>
-      <addressBlock>
-        <offset>0x0</offset>
-        <size>0x18</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <registers>
-        <register>
-          <name>SECURE_STATE</name>
-          <description>Secure state</description>
-          <addressOffset>0x0</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x000300F0</resetMask>
-          <fields>
-            <field>
-              <name>ALLOW_NSC</name>
-              <description>Non-secure state allow
-0: system is not healthy to enter non-secure state, request to enter non-secure state will cause a fail state
-1: system is healthy to enter non-secure state</description>
-              <bitOffset>17</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>ALLOW_SEC</name>
-              <description>Secure state allow
-0: system is not healthy to enter secure state, request to enter non-secure state will cause a fail state
-1: system is healthy to enter secure state</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>PMIC_FAIL</name>
-              <description>PMIC secure state one hot indicator
-0: secure state is not in fail state
-1: secure state is in fail state</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>PMIC_NSC</name>
-              <description>PMIC secure state one hot indicator
-0: secure state is not in non-secure state
-1: secure state is in non-secure state</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>PMIC_SEC</name>
-              <description>PMIC secure state one hot indicator
-0: secure state is not in secure state
-1: secure state is in secure state</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>PMIC_INS</name>
-              <description>PMIC secure state one hot indicator
-0: secure state is not in inspect state
-1: secure state is in inspect state</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>SECURE_STATE_CONFIG</name>
-          <description>secure state configuration</description>
-          <addressOffset>0x4</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x00000009</resetMask>
-          <fields>
-            <field>
-              <name>LOCK</name>
-              <description>Lock bit of allow restart setting, once locked, lock bit itself and configuration register will keep value until next reset
-0: not locked, register can be modified
-1: register locked, write access to the register is ignored</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>ALLOW_RESTART</name>
-              <description>allow secure state restart from fail state
-0: restart is not allowed, only hardware reset can recover secure state
-1: software is allowed to switch to inspect state from fail state</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>VIOLATION_CONFIG</name>
-          <description>Security violation config</description>
-          <addressOffset>0x8</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>LOCK_NSC</name>
-              <description>Lock bit non-secure violation setting, once locked, lock bit itself and configuration will keep value until next reset
-0: not locked, configuration can be modified
-1: register locked, write access to the configuration is ignored</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>NSC_VIO_CFG</name>
-              <description>configuration of non-secure state violations, each bit represents one security event
-0: event is not a security violation
-1: event is a security violation</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>15</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>LOCK_SEC</name>
-              <description>Lock bit secure violation setting, once locked, lock bit itself and configuration will keep value until next reset
-0: not locked, configuration can be modified
-1: register locked, write access to the configuration is ignored</description>
-              <bitOffset>15</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>SEC_VIO_CFG</name>
-              <description>configuration of secure state violations, each bit represents one security event
-0: event is not a security violation
-1: event is a security violation</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>15</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ESCALATE_CONFIG</name>
-          <description>Escalate behavior on security event</description>
-          <addressOffset>0xc</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>LOCK_NSC</name>
-              <description>Lock bit non-secure escalate setting, once locked, lock bit itself and configuration will keep value until next reset
-0: not locked, configuration can be modified
-1: register locked, write access to the configuration is ignored</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>NSC_VIO_CFG</name>
-              <description>configuration of non-secure state escalates, each bit represents one security event
-0: event is not a security escalate
-1: event is a security escalate</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>15</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>LOCK_SEC</name>
-              <description>Lock bit secure escalate setting, once locked, lock bit itself and configuration will keep value until next reset
-0: not locked, configuration can be modified
-1: register locked, write access to the configuration is ignored</description>
-              <bitOffset>15</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>SEC_VIO_CFG</name>
-              <description>configuration of secure state escalates, each bit represents one security event
-0: event is not a security escalate
-1: event is a security escalate</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>15</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>EVENT</name>
-          <description>Event and escalate status</description>
-          <addressOffset>0x10</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0xFFFF000C</resetMask>
-          <fields>
-            <field>
-              <name>EVENT</name>
-              <description>local event statue, each bit represents one security event</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>16</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>PMIC_ESC_NSC</name>
-              <description>PMIC is escalating non-secure event</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>PMIC_ESC_SEC</name>
-              <description>PMIC is escalting secure event</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>LIFECYCLE</name>
-          <description>Lifecycle</description>
-          <addressOffset>0x14</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x000000FF</resetMask>
-          <fields>
-            <field>
-              <name>LIFECYCLE</name>
-              <description>lifecycle status,
-bit7: lifecycle_debate,
-bit6: lifecycle_scribe,
-bit5: lifecycle_no_ret,
-bit4: lifecycle_return,
-bit3: lifecycle_secure,
-bit2: lifecycle_nonsec,
-bit1: lifecycle_create,
-bit0: lifecycle_unknow</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-              <access>read-only</access>
-            </field>
-          </fields>
-        </register>
-      </registers>
-    </peripheral>
-    <peripheral>
-      <name>MON</name>
-      <description>MON</description>
-      <groupName>MON</groupName>
-      <baseAddress>0xf3048000</baseAddress>
-      <addressBlock>
-        <offset>0x0</offset>
-        <size>0x48</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <registers>
-        <cluster>
-          <dim>4</dim>
-          <dimIncrement>0x8</dimIncrement>
-          <dimIndex>glitch0,glitch1,clock0,clock1</dimIndex>
-          <name>MONITOR[%s]</name>
-          <description>no description available</description>
-          <addressOffset>0x0</addressOffset>
-          <register>
-            <name>CONTROL</name>
-            <description>Glitch and clock monitor control</description>
-            <addressOffset>0x0</addressOffset>
-            <size>32</size>
-            <resetValue>0x00000000</resetValue>
-            <resetMask>0x00000011</resetMask>
-            <fields>
-              <field>
-                <name>ACTIVE</name>
-                <description>select glitch works in active mode or passve mode.
-0: passive mode, depends on power glitch destroy DFF value
-1: active mode, check glitch by DFF chain</description>
-                <bitOffset>4</bitOffset>
-                <bitWidth>1</bitWidth>
-                <access>read-write</access>
-              </field>
-              <field>
-                <name>ENABLE</name>
-                <description>enable glitch detector
-0: detector disabled
-1: detector enabled</description>
-                <bitOffset>0</bitOffset>
-                <bitWidth>1</bitWidth>
-                <access>read-write</access>
-              </field>
-            </fields>
-          </register>
-          <register>
-            <name>STATUS</name>
-            <description>Glitch and clock monitor status</description>
-            <addressOffset>0x4</addressOffset>
-            <size>32</size>
-            <resetValue>0x00000000</resetValue>
-            <resetMask>0x00000001</resetMask>
-            <fields>
-              <field>
-                <name>FLAG</name>
-                <description>flag for glitch detected, write 1 to clear this flag
-0: glitch not detected
-1: glitch detected</description>
-                <bitOffset>0</bitOffset>
-                <bitWidth>1</bitWidth>
-                <access>read-write</access>
-              </field>
-            </fields>
-          </register>
-        </cluster>
-        <register>
-          <name>IRQ_FLAG</name>
-          <description>No description available</description>
-          <addressOffset>0x40</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x0000000F</resetMask>
-          <fields>
-            <field>
-              <name>FLAG</name>
-              <description>interrupt flag, each bit represents for one monitor, write 1 to clear interrupt flag
-0: no monitor interrupt
-1: monitor interrupt happened</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>4</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>IRQ_ENABLE</name>
-          <description>No description available</description>
-          <addressOffset>0x44</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x0000000F</resetMask>
-          <fields>
-            <field>
-              <name>ENABLE</name>
-              <description>interrupt enable, each bit represents for one monitor
-0: monitor interrupt disabled
-1: monitor interrupt enabled</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>4</bitWidth>
               <access>read-write</access>
             </field>
           </fields>
@@ -8902,246 +9159,6 @@ region3: usrer configurable</description>
       </registers>
     </peripheral>
     <peripheral>
-      <name>KEYM</name>
-      <description>KEYM</description>
-      <groupName>KEYM</groupName>
-      <baseAddress>0xf3054000</baseAddress>
-      <addressBlock>
-        <offset>0x0</offset>
-        <size>0x50</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <registers>
-        <register>
-          <dim>8</dim>
-          <dimIncrement>0x4</dimIncrement>
-          <dimIndex>SFK0,SFK1,SFK2,SFK3,SFK4,SFK5,SFK6,SFK7</dimIndex>
-          <name>SOFTMKEY[%s]</name>
-          <description>no description available</description>
-          <addressOffset>0x0</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>KEY</name>
-              <description>software symmetric key
-key will be scambled to 4 variants for software to use, and replicable on same chip.
-scramble keys are chip different, and not replicable on different chip
-must be write sequencely from 0 - 7, otherwise key value will be treated as all 0</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <dim>8</dim>
-          <dimIncrement>0x4</dimIncrement>
-          <dimIndex>SPK0,SPK1,SPK2,SPK3,SPK4,SPK5,SPK6,SPK7</dimIndex>
-          <name>SOFTPKEY[%s]</name>
-          <description>no description available</description>
-          <addressOffset>0x20</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0xFFFFFFFF</resetMask>
-          <fields>
-            <field>
-              <name>KEY</name>
-              <description>software asymmetric key
-key is derived from scrambles of fuse private key, software input key, SRK, and system security status.
-This key os read once, sencondary read will read out 0</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>SEC_KEY_CTL</name>
-          <description>secure key generation</description>
-          <addressOffset>0x40</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x80011117</resetMask>
-          <fields>
-            <field>
-              <name>LOCK_SEC_CTL</name>
-              <description>block secure state key setting being changed</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>SK_VAL</name>
-              <description>session key valid
-0: session key is all 0's and not usable
-1: session key is valid</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>SMK_SEL</name>
-              <description>software symmetric key selection
-0: use origin value in software symmetric key
-1: use scramble version of software symmetric key</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>ZMK_SEL</name>
-              <description>batt symmetric key selection
-0: use scramble version of software symmetric key
-1: use origin value in software symmetric key</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>FMK_SEL</name>
-              <description>fuse symmetric key selection
-0: use scramble version of fuse symmetric key
-1: use alnertave scramble of fuse symmetric key</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>KEY_SEL</name>
-              <description>secure symmtric key synthesize setting, key is a XOR of following
-bit0: fuse mk, 0: not selected, 1:selected
-bit1: zmk from batt, 0: not selected, 1:selected
-bit2: software key 0: not selected, 1:selected</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>3</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>NSC_KEY_CTL</name>
-          <description>non-secure key generation</description>
-          <addressOffset>0x44</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x80011117</resetMask>
-          <fields>
-            <field>
-              <name>LOCK_NSC_CTL</name>
-              <description>block non-secure state key setting being changed</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>SK_VAL</name>
-              <description>session key valid
-0: session key is all 0's and not usable
-1: session key is valid</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>SMK_SEL</name>
-              <description>software symmetric key selection
-0: use scramble version of software symmetric key
-1: use origin value in software symmetric key</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>ZMK_SEL</name>
-              <description>batt symmetric key selection
-0: use scramble version of software symmetric key
-1: use origin value in software symmetric key</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>FMK_SEL</name>
-              <description>fuse symmetric key selection
-0: use scramble version of fuse symmetric key
-1: use origin value in fuse symmetric key</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>KEY_SEL</name>
-              <description>non-secure symmtric key synthesize setting, key is a XOR of following
-bit0: fuse mk, 0: not selected, 1:selected
-bit1: zmk from batt, 0: not selected, 1:selected
-bit2: software key 0: not selected, 1:selected</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>3</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RNG</name>
-          <description>Random number interface behavior</description>
-          <addressOffset>0x48</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x00010001</resetMask>
-          <fields>
-            <field>
-              <name>BLOCK_RNG_XOR</name>
-              <description>block RNG_XOR bit from changing, if this bit is written to 1, it will hold 1 until next reset
-0: RNG_XOR can be changed by software
-1: RNG_XOR ignore software change from software</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>RNG_XOR</name>
-              <description>control how SFK is accepted from random number generator
-0: SFK value replaced by random number input
-1: SFK value exclusive or with random number input,this help generate random number using 2 rings inside RNG</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>READ_CONTROL</name>
-          <description>key read out control</description>
-          <addressOffset>0x4c</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x00010001</resetMask>
-          <fields>
-            <field>
-              <name>BLOCK_PK_READ</name>
-              <description>asymmetric key readout control, if this bit is written to 1, it will hold 1 until next reset
-0: key can be read out
-1: key cannot be read out</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>BLOCK_SMK_READ</name>
-              <description>symmetric key readout control, if this bit is written to 1, it will hold 1 until next reset
-0: key can be read out
-1: key cannot be read out</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-      </registers>
-    </peripheral>
-    <peripheral>
       <name>ADC0</name>
       <description>ADC0</description>
       <groupName>ADC16</groupName>
@@ -9279,38 +9296,6 @@ bit2: software key 0: not selected, 1:selected</description>
           </fields>
         </register>
         <register>
-          <dim>16</dim>
-          <dimIncrement>0x4</dimIncrement>
-          <dimIndex>chn0,chn1,chn2,chn3,chn4,chn5,chn6,chn7,chn8,chn9,chn10,chn11,chn12,chn13,chn14,chn15</dimIndex>
-          <name>BUS_RESULT[%s]</name>
-          <description>no description available</description>
-          <addressOffset>0x400</addressOffset>
-          <size>32</size>
-          <resetValue>0x00000000</resetValue>
-          <resetMask>0x0001FFFF</resetMask>
-          <fields>
-            <field>
-              <name>VALID</name>
-              <description>set after conversion finished if wait_dis is set, cleared after software read.
-The first time read with 0 will trigger one new conversion.
-If SW read other channel when one channel conversion is in progress, it will not trigger new conversion at other channel, and will get old result with valid 0, also with read_cflct interrupt status bit set.
-the result may not realtime if software read once and wait  long time to read again</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>CHAN_RESULT</name>
-              <description>read this register will trigger one adc conversion.
-If wait_dis bit is set, SW will get the latest conversion result(not current one) with valid bit is 0, SW need polling valid bit till it's set to get current result
-If wait_dis bit is 0, SW can get the current conversion result with holding the bus, valid bit is always set at this mode. this is not recommended if channel sample time is too long</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>16</bitWidth>
-              <access>read-only</access>
-            </field>
-          </fields>
-        </register>
-        <register>
           <name>buf_cfg0</name>
           <description>No description available</description>
           <addressOffset>0x500</addressOffset>
@@ -9439,7 +9424,8 @@ dma write address is (tar_addr+seq_wr_pointer)*4</description>
           <fields>
             <field>
               <name>STOP_POS</name>
-              <description>if stop_en is set, SW is responsible to update this field to the next read point, HW should not write data to this point since it's not read out by SW yet</description>
+              <description>if stop_en is set, SW is responsible to update this field to the next read point,
+HW should not write data to this point since it's not read out by SW yet</description>
               <bitOffset>16</bitOffset>
               <bitWidth>12</bitWidth>
               <access>read-write</access>
@@ -9604,7 +9590,7 @@ it may be updated period according to config, also may be updated due to other q
           <description>no description available</description>
           <addressOffset>0x1000</addressOffset>
           <size>32</size>
-          <resetValue>0x00000000</resetValue>
+          <resetValue>0x00000001</resetValue>
           <resetMask>0x00000FFF</resetMask>
           <fields>
             <field>
@@ -9635,7 +9621,8 @@ it may be updated period according to config, also may be updated due to other q
               <name>CONVERT_CLOCK_NUMBER</name>
               <description>convert clock numbers, set to 21 (0x15) for 16bit mode, which means convert need 21 adc clock cycles(based on clock after divider);
 user can use small value to get faster conversion, but less accuracy, need to config cov_end_cnt at adc16_config1 also.
-Ex: use 200MHz bus clock for adc, set sample_clock_number to 4, sample_clock_number_shift to 0, covert_clk_number to 21 for 16bit mode, clock_divder to 3, then each ADC conversion(plus sample) need 25 cycles(50MHz).</description>
+Ex: use 200MHz bus clock for adc, set sample_clock_number to 4, sample_clock_number_shift to 0,
+covert_clk_number to 21 for 16bit mode, clock_divder to 3, then each ADC conversion(plus sample) need 25 cycles(50MHz).</description>
               <bitOffset>4</bitOffset>
               <bitWidth>5</bitWidth>
               <access>read-write</access>
@@ -9951,7 +9938,7 @@ MUST set clock_period to 0 or 1 for adc16 reg access</description>
           <addressOffset>0x1444</addressOffset>
           <size>32</size>
           <resetValue>0x00000000</resetValue>
-          <resetMask>0x01F07FFF</resetMask>
+          <resetMask>0x01F03FFF</resetMask>
           <fields>
             <field>
               <name>REG_EN</name>
@@ -9977,13 +9964,6 @@ MUST set clock_period to 0 or 1 for adc16 reg access</description>
               <access>read-write</access>
             </field>
             <field>
-              <name>PREEMPT_EN</name>
-              <description>set to enable preemption feature</description>
-              <bitOffset>14</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
               <name>CONV_PARAM</name>
               <description>conversion parameter</description>
               <bitOffset>0</bitOffset>
@@ -9997,7 +9977,7 @@ MUST set clock_period to 0 or 1 for adc16 reg access</description>
           <description>No description available</description>
           <addressOffset>0x1460</addressOffset>
           <size>32</size>
-          <resetValue>0x00000000</resetValue>
+          <resetValue>0x00000100</resetValue>
           <resetMask>0x00001F00</resetMask>
           <fields>
             <field>
@@ -10035,16 +10015,16 @@ should set to (21-convert_clock_number+1).</description>
             <description>Configure Register</description>
             <addressOffset>0x0</addressOffset>
             <size>32</size>
-            <resetValue>0x00000000</resetValue>
-            <resetMask>0xFFFFFFFF</resetMask>
+            <resetValue>0x00000020</resetValue>
+            <resetMask>0xFFFFEFFF</resetMask>
             <fields>
               <field>
                 <name>HYST</name>
                 <description>This bitfield configure the comparator hysteresis.
-00: Hysteresis level 0
-01: Hysteresis level 1
-10: Hysteresis level 2
-11: Hysteresis level 3</description>
+0: Hysteresis about 30mV
+1: Hysteresis about 20mV
+2: Hysteresis about 10mV
+3: Disable hysteresis</description>
                 <bitOffset>30</bitOffset>
                 <bitWidth>2</bitWidth>
                 <access>read-write</access>
@@ -10147,15 +10127,6 @@ if clr, use dac_cfg value</description>
                 <access>read-write</access>
               </field>
               <field>
-                <name>SYNCEN</name>
-                <description>This bit enable the comparator output synchronization.
-0: ACMP output not synchronized with ACMP clock.
-1: ACMP output synchronized with ACMP clock.</description>
-                <bitOffset>12</bitOffset>
-                <bitWidth>1</bitWidth>
-                <access>read-write</access>
-              </field>
-              <field>
                 <name>FLTLEN</name>
                 <description>This bitfield define the ACMP output digital filter length. The unit is ACMP clock cycle.</description>
                 <bitOffset>0</bitOffset>
@@ -10174,7 +10145,7 @@ if clr, use dac_cfg value</description>
             <fields>
               <field>
                 <name>DACCFG</name>
-                <description>8bit DAC digital value output to analog block</description>
+                <description>8bit DAC digital value</description>
                 <bitOffset>0</bitOffset>
                 <bitWidth>8</bitWidth>
                 <access>read-write</access>
@@ -12568,14 +12539,14 @@ XX0: trun off
             </field>
             <field>
               <name>OL_THRE</name>
-              <description>overload for threshold for lod power mode</description>
+              <description>overload threshold in low power mode</description>
               <bitOffset>8</bitOffset>
               <bitWidth>2</bitWidth>
               <access>read-write</access>
             </field>
             <field>
               <name>OL_HYST</name>
-              <description>current hysteres range
+              <description>voltage ripple threshold in low power mode
 0: 12.5mV
 1: 25mV</description>
               <bitOffset>4</bitOffset>
