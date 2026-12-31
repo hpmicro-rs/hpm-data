@@ -21,14 +21,6 @@ block/CMD_CMD_TABLE:
       description: command pointer 4 - 7.
       byte_offset: 20
       fieldset: PTB
-    - name: PTC
-      description: command pointer 8 - 11.
-      byte_offset: 24
-      fieldset: PTC
-    - name: PTD
-      description: command pointer 12 - 15.
-      byte_offset: 28
-      fieldset: PTD
 block/CMD_LATCH:
   description: no description available.
   items:
@@ -322,6 +314,10 @@ block/CTRL:
       description: Match instruction 1.
       byte_offset: 796
       fieldset: IRQ_INSTR1
+    - name: IRQ_DMA_EN
+      description: DMA Enable.
+      byte_offset: 800
+      fieldset: IRQ_DMA_EN
 block/DAT:
   description: no description available.
   items:
@@ -1436,44 +1432,6 @@ fieldset/PTB:
       description: pointer7.
       bit_offset: 24
       bit_size: 8
-fieldset/PTC:
-  description: command pointer 8 - 11.
-  fields:
-    - name: PTR8
-      description: pointer8.
-      bit_offset: 0
-      bit_size: 8
-    - name: PTR9
-      description: pointer9.
-      bit_offset: 8
-      bit_size: 8
-    - name: PTR10
-      description: pointer10.
-      bit_offset: 16
-      bit_size: 8
-    - name: PTR11
-      description: pointer11.
-      bit_offset: 24
-      bit_size: 8
-fieldset/PTD:
-  description: command pointer 12 - 15.
-  fields:
-    - name: PTR12
-      description: pointer12.
-      bit_offset: 0
-      bit_size: 8
-    - name: PTR13
-      description: pointer13.
-      bit_offset: 8
-      bit_size: 8
-    - name: PTR14
-      description: pointer14.
-      bit_offset: 16
-      bit_size: 8
-    - name: PTR15
-      description: pointer15.
-      bit_offset: 24
-      bit_size: 8
 fieldset/SET:
   description: Data bit set.
   fields:
@@ -1811,3 +1769,110 @@ fieldset/XCVR_TYPE_CFG:
       description: "Number of extra stop bit for asynchronous mode 0: 1 bit 1: 2 bit ... 255: 256 bit."
       bit_offset: 24
       bit_size: 8
+fieldset/IRQ_DMA_EN:
+  description: DMA Enable.
+  fields:
+    - name: STALL
+      description: Stall.
+      bit_offset: 0
+      bit_size: 1
+    - name: EXCEPT
+      description: Exception.
+      bit_offset: 1
+      bit_size: 1
+    - name: WDOG
+      description: Watch dog.
+      bit_offset: 2
+      bit_size: 1
+    - name: PTR0_ST
+      description: Pointer 0 start.
+      bit_offset: 4
+      bit_size: 1
+    - name: PTR1_ST
+      description: Pointer 1 start.
+      bit_offset: 5
+      bit_size: 1
+    - name: INSTR0_ST
+      description: Instruction 0 start.
+      bit_offset: 6
+      bit_size: 1
+    - name: INSTR1_ST
+      description: Instruction 1 start.
+      bit_offset: 7
+      bit_size: 1
+    - name: PTR0_END
+      description: Pointer 0 end.
+      bit_offset: 8
+      bit_size: 1
+    - name: PTR1_END
+      description: Pointer 1 end.
+      bit_offset: 9
+      bit_size: 1
+    - name: INSTR0_END
+      description: Instruction 0 end.
+      bit_offset: 10
+      bit_size: 1
+    - name: INSTR1_END
+      description: Instruction 1 end.
+      bit_offset: 11
+      bit_size: 1
+    - name: TRX_ERR
+      description: Transfer error.
+      bit_offset: 12
+      bit_size: 1
+    - name: TIMEOUT
+      description: Timeout.
+      bit_offset: 13
+      bit_size: 1
+    - name: LATCH0
+      description: Latch0.
+      bit_offset: 16
+      bit_size: 1
+    - name: LATCH1
+      description: Latch1.
+      bit_offset: 17
+      bit_size: 1
+    - name: LATCH2
+      description: Latch2.
+      bit_offset: 18
+      bit_size: 1
+    - name: LATCH3
+      description: Latch3.
+      bit_offset: 19
+      bit_size: 1
+    - name: SMP_ERR
+      description: Sample error.
+      bit_offset: 20
+      bit_size: 1
+    - name: TRIGER0
+      description: Trigger0.
+      bit_offset: 24
+      bit_size: 1
+    - name: TRIGER1
+      description: Trigger1.
+      bit_offset: 25
+      bit_size: 1
+    - name: TRIGER2
+      description: Trigger2.
+      bit_offset: 26
+      bit_size: 1
+    - name: TRIGER3
+      description: Trigger3.
+      bit_offset: 27
+      bit_size: 1
+    - name: TRG_ERR0
+      description: Trigger0 failed.
+      bit_offset: 28
+      bit_size: 1
+    - name: TRG_ERR1
+      description: Trigger1 failed.
+      bit_offset: 29
+      bit_size: 1
+    - name: TRG_ERR2
+      description: Trigger2 failed.
+      bit_offset: 30
+      bit_size: 1
+    - name: TRG_ERR3
+      description: Trigger3 failed.
+      bit_offset: 31
+      bit_size: 1

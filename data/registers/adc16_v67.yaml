@@ -16,13 +16,6 @@ block/ADC:
       description: No description available.
       byte_offset: 52
       fieldset: trg_sw_sta
-    - name: BUS_RESULT
-      description: no description available.
-      array:
-        len: 8
-        stride: 4
-      byte_offset: 1024
-      fieldset: BUS_RESULT
     - name: buf_cfg0
       description: No description available.
       byte_offset: 1280
@@ -114,17 +107,6 @@ block/PRD_CFG:
       description: No description available.
       byte_offset: 8
       fieldset: prd_result
-fieldset/BUS_RESULT:
-  description: no description available.
-  fields:
-    - name: CHAN_RESULT
-      description: read this register will trigger one adc conversion. If wait_dis bit is set, SW will get the latest conversion result(not current one) with valid bit is 0, SW need polling valid bit till it's set to get current result If wait_dis bit is 0, SW can get the current conversion result with holding the bus, valid bit is always set at this mode. this is not recommended if channel sample time is too long.
-      bit_offset: 0
-      bit_size: 16
-    - name: VALID
-      description: set after conversion finished if wait_dis is set, cleared after software read. The first time read with 0 will trigger one new conversion. If SW read other channel when one channel conversion is in progress, it will not trigger new conversion at other channel, and will get old result with valid 0, also with read_cflct interrupt status bit set. the result may not realtime if software read once and wait long time to read again.
-      bit_offset: 16
-      bit_size: 1
 fieldset/CONFIG:
   description: no description available.
   fields:

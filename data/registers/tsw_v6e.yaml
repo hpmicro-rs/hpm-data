@@ -8,18 +8,18 @@ block/BIN:
         stride: 4
       byte_offset: 0
       fieldset: TXDATA
-    - name: TSYN_TXBUF_BIN0_TQUE_AND_TX_LEN
+    - name: TSYN_TXBUF_TQUE_AND_TX_LEN
       description: No description available.
       byte_offset: 240
-      fieldset: TSYN_TXBUF_BIN0_TQUE_AND_TX_LEN
-    - name: TSYN_TXBUF_BIN0_TX_TIMESTAMP_L
+      fieldset: TSYN_TXBUF_TQUE_AND_TX_LEN
+    - name: TSYN_TXBUF_TX_TIMESTAMP_L
       description: No description available.
       byte_offset: 248
-      fieldset: TSYN_TXBUF_BIN0_TX_TIMESTAMP_L
-    - name: TSYN_TXBUF_BIN0_TX_TIMESTAMP_H
+      fieldset: TSYN_TXBUF_TX_TIMESTAMP_L
+    - name: TSYN_TXBUF_TX_TIMESTAMP_H
       description: No description available.
       byte_offset: 252
-      fieldset: TSYN_TXBUF_BIN0_TX_TIMESTAMP_H
+      fieldset: TSYN_TXBUF_TX_TIMESTAMP_H
 block/MAC:
   description: no description available.
   items:
@@ -129,14 +129,14 @@ block/RXFIFO:
 block/SHACL:
   description: no description available.
   items:
-    - name: TSN_SHAPER_ACLIST_ENTRY0_L
+    - name: TSN_SHAPER_ACLIST_ENTRY_L
       description: No description available.
       byte_offset: 0
-      fieldset: TSN_SHAPER_ACLIST_ENTRY0_L
-    - name: TSN_SHAPER_ACLIST_ENTRY0_H
+      fieldset: TSN_SHAPER_ACLIST_ENTRY_L
+    - name: TSN_SHAPER_ACLIST_ENTRY_H
       description: No description available.
       byte_offset: 4
-      fieldset: TSN_SHAPER_ACLIST_ENTRY0_H
+      fieldset: TSN_SHAPER_ACLIST_ENTRY_H
 block/TSNPORT:
   description: no description available.
   items:
@@ -442,10 +442,6 @@ block/TSNPORT:
       description: PVID Tagging Register.
       byte_offset: 65536
       fieldset: SW_CTRL_PORT_MAIN_TAGGING
-    - name: SW_CTRL_PORT_MAIN_ENNABLE
-      description: Port Module Enable Register.
-      byte_offset: 65540
-      fieldset: SW_CTRL_PORT_MAIN_ENNABLE
     - name: SW_CTRL_EGRESS_ECSR_QDROP
       description: No description available.
       byte_offset: 73728
@@ -604,18 +600,18 @@ block/TSW:
       description: parameter.
       byte_offset: 284
       fieldset: APB2AXIS_CAM_PARAM
-    - name: APB2AXI_CAM_REQDATA_0
+    - name: APB2AXIS_CAM_REQDATA_0
       description: data0.
       byte_offset: 288
-      fieldset: APB2AXI_CAM_REQDATA_0
-    - name: APB2AXI_CAM_REQDATA_1
+      fieldset: APB2AXIS_CAM_REQDATA_0
+    - name: APB2AXIS_CAM_REQDATA_1
       description: data1.
       byte_offset: 292
-      fieldset: APB2AXI_CAM_REQDATA_1
-    - name: APB2AXI_CAM_REQDATA_2
+      fieldset: APB2AXIS_CAM_REQDATA_1
+    - name: APB2AXIS_CAM_REQDATA_2
       description: data2.
       byte_offset: 296
-      fieldset: APB2AXI_CAM_REQDATA_2
+      fieldset: APB2AXIS_CAM_REQDATA_2
     - name: APB2AXIS_ALMEM_STS
       description: status register.
       byte_offset: 512
@@ -1058,6 +1054,10 @@ block/TSW:
       description: No description available.
       byte_offset: 75860
       fieldset: CPU_PORT_EGRESS_STMID_MACHI
+    - name: CPU_PORT_EGRESS_STMID_AMACLO
+      description: No description available.
+      byte_offset: 75864
+      fieldset: CPU_PORT_EGRESS_STMID_AMACLO
     - name: CPU_PORT_EGRESS_STMID_AMACHI
       description: No description available.
       byte_offset: 75868
@@ -1185,6 +1185,10 @@ block/TSW:
       description: No description available.
       byte_offset: 84052
       fieldset: CPU_PORT_IGRESS_STMID_MACHI
+    - name: CPU_PORT_IGRESS_STMID_AMACLO
+      description: No description available.
+      byte_offset: 84056
+      fieldset: CPU_PORT_IGRESS_STMID_AMACLO
     - name: CPU_PORT_IGRESS_STMID_AMACHI
       description: No description available.
       byte_offset: 84060
@@ -1531,39 +1535,6 @@ fieldset/APB2AXIS_LOOKUP_STS:
       description: the controller is writing data and/or data is pending.
       bit_offset: 1
       bit_size: 1
-fieldset/APB2AXI_CAM_REQDATA_0:
-  description: data0.
-  fields:
-    - name: CH
-      description: CAM APB2AXIS channel selection.
-      bit_offset: 0
-      bit_size: 1
-    - name: TYPE
-      description: select between set, clear or clear all.
-      bit_offset: 8
-      bit_size: 2
-    - name: ENTRY_NUM
-      description: entry number.
-      bit_offset: 16
-      bit_size: 16
-fieldset/APB2AXI_CAM_REQDATA_1:
-  description: data1.
-  fields:
-    - name: DESTMAC_LO_PORT_VEC
-      description: dest-mac[31:0] when CH=0；PORT_VEC when CH=1.
-      bit_offset: 0
-      bit_size: 32
-fieldset/APB2AXI_CAM_REQDATA_2:
-  description: data2.
-  fields:
-    - name: DESTMAC_HI
-      description: dest-mac[47:32] when CH=0.
-      bit_offset: 0
-      bit_size: 16
-    - name: VID
-      description: VLAN-ID value (12 bit) for the VLAN_ID table. Use the fefault VLAN-ID(VID=1), if setup an entry for non-VLAN traffic.
-      bit_offset: 16
-      bit_size: 12
 fieldset/AXIS2APB_ALMEM_FILLSTS:
   description: fill status.
   fields:
@@ -4483,17 +4454,6 @@ fieldset/SW_CTRL_MONITOR_RESET:
       description: Write '1' to reset all RX counters.
       bit_offset: 2
       bit_size: 1
-fieldset/SW_CTRL_PORT_MAIN_ENNABLE:
-  description: Port Module Enable Register.
-  fields:
-    - name: EN_QCI
-      description: if QCI is present at selected egress port, '1' to use QCI and '0' disable QCI. Changing during frame operation can lead to frame corruption.
-      bit_offset: 0
-      bit_size: 1
-    - name: EN_SF
-      description: "only applicable for CPU-Port at egress: '1' to use S&F FIFO and '0' disable S&F FIFO. Changing during frame operation can lead to frame corruption."
-      bit_offset: 1
-      bit_size: 1
 fieldset/SW_CTRL_PORT_MAIN_TAGGING:
   description: PVID Tagging Register.
   fields:
@@ -4689,28 +4649,6 @@ fieldset/TSN_EP_VER:
     - name: VER_HI
       description: major version number.
       bit_offset: 24
-      bit_size: 8
-fieldset/TSN_SHAPER_ACLIST_ENTRY0_H:
-  description: No description available.
-  fields:
-    - name: TIME
-      description: Time interval, entry execution in in host clock ticks (<sys_clk>).
-      bit_offset: 0
-      bit_size: 32
-fieldset/TSN_SHAPER_ACLIST_ENTRY0_L:
-  description: No description available.
-  fields:
-    - name: STATE
-      description: gate state vector; 1 – Gate is open.
-      bit_offset: 0
-      bit_size: 8
-    - name: OP
-      description: "gate operation: 0 – SetGateStates 1 – Set-And-Hold-MAC 2 – Set-And-Release-MAC 3 – undefined."
-      bit_offset: 8
-      bit_size: 2
-    - name: TAS_GPIO
-      description: gate states for qch and ptp event source.
-      bit_offset: 10
       bit_size: 8
 fieldset/TSN_SHAPER_FPST:
   description: No description available.
@@ -4971,31 +4909,6 @@ fieldset/TSYN_SR:
       description: "Timer Done: 1 when timer reached 0."
       bit_offset: 8
       bit_size: 5
-fieldset/TSYN_TXBUF_BIN0_TQUE_AND_TX_LEN:
-  description: No description available.
-  fields:
-    - name: TXBUF_BIN0_TX_LEN
-      description: TXBUF_BIN0_TX_LEN.
-      bit_offset: 0
-      bit_size: 8
-    - name: TXBUF_BIN0_TQUE
-      description: TXBUF_BIN0_TQUE.
-      bit_offset: 24
-      bit_size: 3
-fieldset/TSYN_TXBUF_BIN0_TX_TIMESTAMP_H:
-  description: No description available.
-  fields:
-    - name: TXBUF_BIN0_TX_TIMESTAMP_H
-      description: TXBUF_BIN0TX_TIMESTAMP_H.
-      bit_offset: 0
-      bit_size: 32
-fieldset/TSYN_TXBUF_BIN0_TX_TIMESTAMP_L:
-  description: No description available.
-  fields:
-    - name: TXBUF_BIN0_TX_TIMESTAMP_L
-      description: TXBUF_BIN0_TX_TIMESTAMP_L.
-      bit_offset: 0
-      bit_size: 32
 fieldset/TXDATA:
   description: no description available.
   fields:
@@ -5017,3 +4930,97 @@ fieldset/TXSEL:
       description: CBS enable traffic queue n (n = 0 – 7). Returns 0 when n > TQC. Must be 0 when changing register IDSLPi.
       bit_offset: 0
       bit_size: 16
+fieldset/TSYN_TXBUF_TQUE_AND_TX_LEN:
+  description: No description available.
+  fields:
+    - name: TXBUF_TX_LEN
+      description: TXBUF_TX_LEN.
+      bit_offset: 0
+      bit_size: 8
+    - name: TXBUF_TQUE
+      description: TXBUF_TQUE.
+      bit_offset: 24
+      bit_size: 3
+fieldset/TSYN_TXBUF_TX_TIMESTAMP_L:
+  description: No description available.
+  fields:
+    - name: TXBUF_TX_TIMESTAMP_L
+      description: TXBUF_TX_TIMESTAMP_L.
+      bit_offset: 0
+      bit_size: 32
+fieldset/TSYN_TXBUF_TX_TIMESTAMP_H:
+  description: No description available.
+  fields:
+    - name: TXBUF_TX_TIMESTAMP_H
+      description: TXBUF_TX_TIMESTAMP_H.
+      bit_offset: 0
+      bit_size: 32
+fieldset/TSN_SHAPER_ACLIST_ENTRY_L:
+  description: No description available.
+  fields:
+    - name: STATE
+      description: gate state vector; 1 – Gate is open.
+      bit_offset: 0
+      bit_size: 8
+    - name: OP
+      description: "gate operation: 0 – SetGateStates 1 – Set-And-Hold-MAC 2 – Set-And-Release-MAC 3 – undefined."
+      bit_offset: 8
+      bit_size: 2
+    - name: TAS_GPIO
+      description: gate states for qch and ptp event source.
+      bit_offset: 10
+      bit_size: 8
+fieldset/TSN_SHAPER_ACLIST_ENTRY_H:
+  description: No description available.
+  fields:
+    - name: TIME
+      description: Time interval, entry execution in in host clock ticks (<sys_clk>).
+      bit_offset: 0
+      bit_size: 32
+fieldset/APB2AXIS_CAM_REQDATA_0:
+  description: data0.
+  fields:
+    - name: CH
+      description: CAM APB2AXIS channel selection.
+      bit_offset: 0
+      bit_size: 1
+    - name: TYPE
+      description: select between set, clear or clear all.
+      bit_offset: 8
+      bit_size: 2
+    - name: ENTRY_NUM
+      description: entry number.
+      bit_offset: 16
+      bit_size: 16
+fieldset/APB2AXIS_CAM_REQDATA_1:
+  description: data1.
+  fields:
+    - name: DESTMAC_LO_PORT_VEC
+      description: dest-mac[31:0] when CH=0；PORT_VEC when CH=1.
+      bit_offset: 0
+      bit_size: 32
+fieldset/APB2AXIS_CAM_REQDATA_2:
+  description: data2.
+  fields:
+    - name: DESTMAC_HI
+      description: dest-mac[47:32] when CH=0.
+      bit_offset: 0
+      bit_size: 16
+    - name: VID
+      description: VLAN-ID value (12 bit) for the VLAN_ID table. Use the fefault VLAN-ID(VID=1), if setup an entry for non-VLAN traffic.
+      bit_offset: 16
+      bit_size: 12
+fieldset/CPU_PORT_EGRESS_STMID_AMACLO:
+  description: No description available.
+  fields:
+    - name: AMACL
+      description: Active Destination MAC, MAC-Address [31:0].
+      bit_offset: 0
+      bit_size: 32
+fieldset/CPU_PORT_IGRESS_STMID_AMACLO:
+  description: No description available.
+  fields:
+    - name: AMACL
+      description: Active Destination MAC, MAC-Address [31:0].
+      bit_offset: 0
+      bit_size: 32

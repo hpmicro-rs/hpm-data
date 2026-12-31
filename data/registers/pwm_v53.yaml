@@ -80,6 +80,10 @@ block/PWM:
       description: Interrupt request enable register.
       byte_offset: 548
       fieldset: irqen
+    - name: cap_en_neg
+      description: Capture irq mode.
+      byte_offset: 552
+      fieldset: cap_en_neg
     - name: dmaen
       description: DMA request enable register.
       byte_offset: 556
@@ -451,3 +455,10 @@ enum/CMP_MODE:
     - name: INPUT_CAPTURE
       description: input capture mode
       value: 1
+fieldset/cap_en_neg:
+  description: Capture irq mode.
+  fields:
+    - name: CAP_EN_NEG
+      description: In capture mode, those bits setting for generate capture irq when capture falling edge. Default those bits is 0, generate capture irq when capture rising edge.
+      bit_offset: 0
+      bit_size: 24

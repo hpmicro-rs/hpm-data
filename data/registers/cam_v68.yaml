@@ -37,14 +37,6 @@ block/CAM:
       description: Control CR18 Register.
       byte_offset: 76
       fieldset: CR18
-    - name: DMASA_UV1
-      description: Pixel UV DMA Frame Buffer 1 Address.
-      byte_offset: 80
-      fieldset: DMASA_UV1
-    - name: DMASA_UV2
-      description: Pixel UV DMA Frame Buffer 2 Address.
-      byte_offset: 84
-      fieldset: DMASA_UV2
     - name: CR20
       description: Control CR20 Register.
       byte_offset: 88
@@ -92,22 +84,6 @@ block/CAM:
       description: actual size.
       byte_offset: 1180
       fieldset: ACT_SIZE
-    - name: VSYNC_VALID_CNT
-      description: vsync valid counter.
-      byte_offset: 1184
-      fieldset: VSYNC_VALID_CNT
-    - name: HSYNC_VALID_CNT
-      description: hsync valid counter.
-      byte_offset: 1188
-      fieldset: HSYNC_VALID_CNT
-    - name: VALID_MARGIN
-      description: valid margin.
-      byte_offset: 1192
-      fieldset: VALID_MARGIN
-    - name: ALARM_SET
-      description: alarm set.
-      byte_offset: 1196
-      fieldset: ALARM_SET
 fieldset/ACT_SIZE:
   description: actual size.
   fields:
@@ -119,21 +95,6 @@ fieldset/ACT_SIZE:
       description: actual height after scale and/or roi.
       bit_offset: 16
       bit_size: 16
-fieldset/ALARM_SET:
-  description: alarm set.
-  fields:
-    - name: PRE_DIV
-      description: frequency division.
-      bit_offset: 0
-      bit_size: 16
-    - name: FATAL_NORMAL
-      description: "define signal duty cycles(base clock) 0x0: disable signal 0x1: high 1, low 15 0x2: high 2, low 14 …... 0xF: high 15, low 1."
-      bit_offset: 16
-      bit_size: 4
-    - name: SIG_NORMAL
-      description: "define signal duty cycles(base clock) 0x0: disable signal 0x1: high 1, low 15 0x2: high 2, low 14 …... 0xF: high 15, low 1."
-      bit_offset: 20
-      bit_size: 4
 fieldset/BUF_PARA:
   description: Buffer Parameters Register.
   fields:
@@ -326,20 +287,6 @@ fieldset/DMASA_FB2:
       description: DMA Start Address in Frame Buffer2. Indicates the start address to write data. The embedded DMA controller will read data from RxFIFO and write it from this address through AHB bus. The address should be double words aligned. In Two-Plane Mode, Y buffer2.
       bit_offset: 2
       bit_size: 30
-fieldset/DMASA_UV1:
-  description: Pixel UV DMA Frame Buffer 1 Address.
-  fields:
-    - name: PTR
-      description: Two Plane UV Buffer Start Address 1.
-      bit_offset: 2
-      bit_size: 30
-fieldset/DMASA_UV2:
-  description: Pixel UV DMA Frame Buffer 2 Address.
-  fields:
-    - name: PTR
-      description: Two Plane UV Buffer Start Address 2.
-      bit_offset: 2
-      bit_size: 30
 fieldset/HISTOGRAM_FIFO:
   description: no description available.
   fields:
@@ -347,13 +294,6 @@ fieldset/HISTOGRAM_FIFO:
       description: the appearance of bin x (x=(address-DATA0)/4).
       bit_offset: 0
       bit_size: 24
-fieldset/HSYNC_VALID_CNT:
-  description: hsync valid counter.
-  fields:
-    - name: HSYNC_VALID_CNT
-      description: hsync valid counter.
-      bit_offset: 0
-      bit_size: 32
 fieldset/IDEAL_WN_SIZE:
   description: Ideal Image Size Register.
   fields:
@@ -480,21 +420,3 @@ fieldset/STA:
       description: The unsupported color (color_formats[3:0]) and bitwidth (sensor_bit_width[2:0]) configuation found.
       bit_offset: 19
       bit_size: 1
-fieldset/VALID_MARGIN:
-  description: valid margin.
-  fields:
-    - name: VSYNC_VALID_MARGIN
-      description: vsync valid margin.
-      bit_offset: 0
-      bit_size: 16
-    - name: HSYNC_VALID_MARGIN
-      description: hsync valid margin.
-      bit_offset: 16
-      bit_size: 16
-fieldset/VSYNC_VALID_CNT:
-  description: vsync valid counter.
-  fields:
-    - name: VSYNC_VALID_CNT
-      description: vsync valid counter.
-      bit_offset: 0
-      bit_size: 32

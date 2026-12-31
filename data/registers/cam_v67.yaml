@@ -37,14 +37,6 @@ block/CAM:
       description: Control CR18 Register.
       byte_offset: 76
       fieldset: CR18
-    - name: DMASA_UV1
-      description: Pixel UV DMA Frame Buffer 1 Address.
-      byte_offset: 80
-      fieldset: DMASA_UV1
-    - name: DMASA_UV2
-      description: Pixel UV DMA Frame Buffer 2 Address.
-      byte_offset: 84
-      fieldset: DMASA_UV2
     - name: CR20
       description: Control CR20 Register.
       byte_offset: 88
@@ -266,20 +258,6 @@ fieldset/DMASA_FB2:
   fields:
     - name: PTR
       description: DMA Start Address in Frame Buffer2. Indicates the start address to write data. The embedded DMA controller will read data from RxFIFO and write it from this address through AHB bus. The address should be double words aligned. In Two-Plane Mode, Y buffer2.
-      bit_offset: 2
-      bit_size: 30
-fieldset/DMASA_UV1:
-  description: Pixel UV DMA Frame Buffer 1 Address.
-  fields:
-    - name: PTR
-      description: Two Plane UV Buffer Start Address 1.
-      bit_offset: 2
-      bit_size: 30
-fieldset/DMASA_UV2:
-  description: Pixel UV DMA Frame Buffer 2 Address.
-  fields:
-    - name: PTR
-      description: Two Plane UV Buffer Start Address 2.
       bit_offset: 2
       bit_size: 30
 fieldset/HISTOGRAM_FIFO:

@@ -87,10 +87,6 @@ block/LCDC:
         stride: 64
       byte_offset: 512
       block: LAYER
-    - name: CLUT_LOAD
-      description: Clut Load Control Register.
-      byte_offset: 1024
-      fieldset: CLUT_LOAD
 fieldset/ALPHAS:
   description: Layer Alpha Register.
   fields:
@@ -124,17 +120,6 @@ fieldset/BG_CL:
       description: ARGB8888. It is only useful in the last active stage in the pipeline.
       bit_offset: 0
       bit_size: 32
-fieldset/CLUT_LOAD:
-  description: Clut Load Control Register.
-  fields:
-    - name: UPDATE_EN
-      description: CLUT Update Enable The bit is written to 1 when software want to update the Color Look Up Tables during display. If set to 1, software update selected CLUT due to SEL_CLUT_NUM setting, the table will be copied from CLUT8 during vertical blanking period after SHADOW_LOAD_EN is set to 1. If set to 0, software can update CLUT8 directly according to the CLUT memory map. Hardware will automatically clear this bit when selected CLUT is updated according to SEL_CLUT_NUM.
-      bit_offset: 0
-      bit_size: 1
-    - name: SEL_NUM
-      description: Selected CLUT Number The SEL_CLUT_NUM is used to select which plane's CLUT need to be updated. The hardware can only backup one CLUT setting and load, so the SEL_CLUT_NUM can't be changed when CLUT_LOAD[UPDATE_EN] is 1. . 3'h0 - PLANE 0 . 3'h1 - PLANE 1 . ------ . 3'h7 - PLANE 7 CLUT 8 can be modified via APB even when display is on. Currently CLUT for plane 0..7 cannot be modified via APB when display is on. Can only be updated via CLUT_LOAD[UPDATE_EN] bit.
-      bit_offset: 4
-      bit_size: 3
 fieldset/CSC_COEF0:
   description: Layer Color Space Conversion Config Register 0.
   fields:
