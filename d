@@ -51,6 +51,9 @@ case "$CMD" in
     gen)
         rm -rf build/data
         RUST_BACKTRACE=1 cargo run -p hpm-data-gen
+        # HPM5151 is intentionally not listed: it has no pinmux JSON yet
+        # (data/pinmux/HPM5151.json), so its peripherals would carry no pin
+        # functions. Add "HPM51*" back once the pinmux data is imported.
         RUST_BACKTRACE=1 cargo run -p hpm-metapac-gen -- "HPM53*" "HPM67*" "HPM64*" "HPM62*" "HPM63*" "HPM68*" "HPM6E*" "HPM6P*" "HPM5E*"
     ;;
     prepare-publish)

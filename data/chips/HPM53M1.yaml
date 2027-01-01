@@ -1,0 +1,40 @@
+name: HPM53M1
+family: HPM5300 Series
+sub_family: HPM5300, Single-core, Full Featured
+# package info not published in hpm_sdk 1.13.0; left empty until confirmed
+packages: []
+memory:
+- address: 0
+  kind: ram
+  name: ILM
+  size: 128K
+- address: 524288
+  kind: ram
+  name: DLM
+  size: 128K
+- address: 4030726144
+  kind: ram
+  name: AHB_SRAM
+  size: 32K
+- address: 2147483648
+  kind: flash
+  name: XPI0
+  size: 1M
+cores:
+- name: RV32-IMAFDCPB
+  ip-core: Andes D25F
+  peripherals: []
+  include_peripherals:
+  - ../family/COMMON.yaml
+  - ../family/HPM5300.yaml
+  - ../family/HPM5300_GPTMR23.yaml
+  - ../family/HPM5300_UART4567.yaml
+  - ../family/HPM5300_ADC1.yaml
+  - ../family/HPM5300_DAC.yaml
+  - ../family/HPM5300_OPAMP.yaml
+  - ../family/HPM5300_MCAN.yaml
+  - ../family/HPM5300_Motion.yaml
+  - ../family/HPM5300_PLB.yaml
+  - ../family/HPM5300_Secure.yaml
+  gen_dma_channels:
+    HDMA: 32

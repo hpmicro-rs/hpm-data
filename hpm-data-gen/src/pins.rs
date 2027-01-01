@@ -17,6 +17,7 @@ pub fn add_ioc_pins_from_sdk<P: AsRef<Path>>(
 
     let header_file = match chip_name {
         n if n.starts_with("HPM53") => sdk_path.join("soc/HPM5300/ip/hpm_ioc_regs.h"),
+        n if n.starts_with("HPM51") => sdk_path.join("soc/HPM5100/ip/hpm_ioc_regs.h"),
         n if n.starts_with("HPM5E") => sdk_path.join("soc/HPM5E00/ip/hpm_ioc_regs.h"), // HPM5E series
         n if n.starts_with("HPM62") => sdk_path.join("soc/HPM6200/ip/hpm_ioc_regs.h"),
         n if n.starts_with("HPM63") => sdk_path.join("soc/HPM6300/ip/hpm_ioc_regs.h"),
@@ -57,7 +58,9 @@ pub fn add_ioc_pins_from_sdk<P: AsRef<Path>>(
         .collect();
 
     // fix wrong pins
-    if chip_name.starts_with("HPM53") {
+    // HPM5300 (HPM53xx) and HPM5100 (HPM51xx) declare IOC_PAD_PX00..PX07 in the
+    // IOC header, but no iomux/pmic_iomux function exists for them.
+    if chip_name.starts_with("HPM53") || chip_name.starts_with("HPM51") {
         pins = pins
             .into_iter()
             .filter(|p| !p.name.starts_with("PX"))

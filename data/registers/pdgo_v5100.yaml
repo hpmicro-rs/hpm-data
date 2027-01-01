@@ -1,0 +1,694 @@
+block/PCAP:
+  description: no description available.
+  items:
+    - name: CTRL
+      description: Pulse Capture Control Register.
+      byte_offset: 0
+      fieldset: CTRL
+    - name: CP_CFG
+      description: Compare and Period Configuration Register.
+      byte_offset: 4
+      fieldset: CP_CFG
+    - name: COUNTER
+      description: Counter Register.
+      byte_offset: 16
+      fieldset: COUNTER
+    - name: DUMP
+      description: DUMP Register.
+      byte_offset: 20
+      fieldset: PCAP_DUMP
+block/PCNT:
+  description: no description available.
+  items:
+    - name: CNT_CFG
+      description: Pulse Count Configuration Register.
+      byte_offset: 0
+      fieldset: CNT_CFG
+    - name: CALIB_CFG
+      description: Calibration Configuration Register.
+      byte_offset: 4
+      fieldset: CALIB_CFG
+    - name: RESOLUTION
+      description: Resolution Configuration Register.
+      byte_offset: 8
+      fieldset: RESOLUTION
+    - name: HOMING_CFG
+      description: Homing Configuration Register.
+      byte_offset: 12
+      fieldset: HOMING_CFG
+    - name: ANALYSE_CFG
+      description: Analyse Configuration Register.
+      byte_offset: 16
+      fieldset: ANALYSE_CFG
+    - name: DIRECTION
+      description: Direction Configuration Register.
+      byte_offset: 20
+      fieldset: DIRECTION
+    - name: CMP0
+      description: Compare0 Configuration Register.
+      byte_offset: 24
+      fieldset: CMP0
+    - name: CMP1
+      description: Compare1 Configuration Register.
+      byte_offset: 28
+      fieldset: CMP1
+    - name: CNT
+      description: Counter Register.
+      byte_offset: 32
+      fieldset: CNT
+    - name: TACHO
+      description: Tacho Register.
+      byte_offset: 36
+      fieldset: TACHO
+    - name: DUMP
+      description: DUMP Register.
+      byte_offset: 40
+      fieldset: PCNT_DUMP
+    - name: STS
+      description: Status Register.
+      byte_offset: 44
+      fieldset: STS
+block/PDGO:
+  description: PDGO.
+  items:
+    - name: DGO_TURNOFF
+      description: Trunoff Control Register.
+      byte_offset: 0
+      fieldset: DGO_TURNOFF
+    - name: DGO_RC32K_CFG
+      description: RC32K CLOCK TRIM Register.
+      byte_offset: 4
+      fieldset: DGO_RC32K_CFG
+    - name: DGO_CTRL
+      description: Control Register.
+      byte_offset: 8
+      fieldset: DGO_CTRL
+    - name: PIN_CTRL
+      description: IO Control Register.
+      byte_offset: 16
+      fieldset: PIN_CTRL
+    - name: PIN_STS
+      description: IO Status Register.
+      byte_offset: 20
+      fieldset: PIN_STS
+    - name: WAKEUP
+      description: Wakeup Register.
+      byte_offset: 24
+      fieldset: WAKEUP
+    - name: WKUP_CYC
+      description: Wakeup Cycle Register.
+      byte_offset: 28
+      fieldset: WKUP_CYC
+    - name: WKUP_EN
+      description: Wakeup Enable Register.
+      byte_offset: 32
+      fieldset: WKUP_EN
+    - name: WKUP_STS
+      description: Wakeup Status Register.
+      byte_offset: 36
+      fieldset: WKUP_STS
+    - name: IRQ0_EN
+      description: Interrupt 0 Enable Register.
+      byte_offset: 96
+      fieldset: IRQ0_EN
+    - name: IRQ0_STS
+      description: Interrupt 0 Status Register.
+      byte_offset: 100
+      fieldset: IRQ0_STS
+    - name: IRQ1_EN
+      description: Interrupt 1 Enable Register.
+      byte_offset: 104
+      fieldset: IRQ1_EN
+    - name: IRQ1_STS
+      description: Interrupt 1 Status Register.
+      byte_offset: 108
+      fieldset: IRQ1_STS
+    - name: GPR
+      description: no description available.
+      array:
+        len: 8
+        stride: 4
+      byte_offset: 128
+      fieldset: GPR
+    - name: IOFILTER
+      description: no description available.
+      array:
+        len: 4
+        stride: 4
+      byte_offset: 256
+      fieldset: IOFILTER
+    - name: PCAP
+      description: no description available.
+      array:
+        len: 1
+        stride: 24
+      byte_offset: 512
+      block: PCAP
+    - name: PCNT
+      description: no description available.
+      array:
+        len: 1
+        stride: 48
+      byte_offset: 640
+      block: PCNT
+fieldset/ANALYSE_CFG:
+  description: Analyse Configuration Register.
+  fields:
+    - name: TACHO_LEN
+      description: "Tacho Length Period Mode：specify the length of time for each tacho. Travel Mode：specify the number of lines for each tacho. Note: This is a SYNC register, and it won't be valid immediately after change. It can be change only after last configuration valid."
+      bit_offset: 0
+      bit_size: 16
+    - name: TACHO_MODE
+      description: "Tacho Mode Selection 0: Disable tacho 1: Period Mode, specify the length of time, measure the number of complete lines traveled within the length of time, and record the actual time spent. 2: Travel Mode, specify the number of lines, measure the time taken to reach the number of lines."
+      bit_offset: 16
+      bit_size: 2
+    - name: ERS
+      description: Whether to discard this result and automatically restart the tacho immediately after a Dec_Error or Seq_Error is detected.
+      bit_offset: 18
+      bit_size: 1
+fieldset/CALIB_CFG:
+  description: Calibration Configuration Register.
+  fields:
+    - name: A_SEL
+      description: Select Input for Phase A： 0：WUIO0 1：WUIO1 2：WUIO2 3：WUIO3.
+      bit_offset: 0
+      bit_size: 2
+    - name: B_SEL
+      description: Select Input for Phase B： 0：WUIO0 1：WUIO1 2：WUIO2 3：WUIO3.
+      bit_offset: 4
+      bit_size: 2
+    - name: Z_SEL
+      description: Select Input for Phase Z： 0：WUIO0 1：WUIO1 2：WUIO2 3：WUIO3.
+      bit_offset: 8
+      bit_size: 2
+    - name: H_SEL
+      description: Select Input for Phase H： 0：WUIO0 1：WUIO1 2：WUIO2 3：WUIO3.
+      bit_offset: 12
+      bit_size: 2
+    - name: ZSTATE
+      description: "Phase Z Matching Status -When in level mode: A bit2 of 1 indicates at the rising edge of the Z phase, and 0 at the falling edge. The remaining bits correspond to the level state of the HZBA phase. -When edge mode: If bit3 is 1: Match Z-phase rising edge, reverse If bit2 is 1: Match Z-phase falling edge, forward If bit1 is 1: Match Z-phase falling edge, reverse If bit0 is 1: Match Z-phase rising edge, forward."
+      bit_offset: 16
+      bit_size: 4
+    - name: ZMODE
+      description: Phase Z Mode Select 0：Disable 1：Edge Mode(Use Edge in ZSTATE Register) 2：Level Mode(Match Phase A,B and Z) 3：Level Mode(Only Match Phase Z).
+      bit_offset: 20
+      bit_size: 2
+fieldset/CMP0:
+  description: Compare0 Configuration Register.
+  fields:
+    - name: CMP0
+      description: "Comnpare Point 0 Note: This is a SYNC register, and it won't be valid immediately after change. It can be change only after last configuration valid."
+      bit_offset: 0
+      bit_size: 32
+fieldset/CMP1:
+  description: Compare1 Configuration Register.
+  fields:
+    - name: CMP1
+      description: "Comnpare Point 1 Note: This is a SYNC register, and it won't be valid immediately after change. It can be change only after last configuration valid."
+      bit_offset: 0
+      bit_size: 32
+fieldset/CNT:
+  description: Counter Register.
+  fields:
+    - name: COUNTER
+      description: "Pulse Counter Value Note: 1. Pulse Counter Value update when: - Software Update: According to the current DECODE_MODE, the software directly writes the target value to the Revolution field and Line field of this register; - Phase Z (Index) match: When Phase Z matches, clear Line field; Revolution field will be increased by 1 if forward, Revolution field remains unchanged if reverse, and the Phase field will be updated by decoder. - Phase H (Home) match: when Phase H matches, clear Revolution field; and the Line field and Phase field will be updated by decoder. - Decoder update: Revolution field, Line field and Phase field will be updated by decoder. 2. This is a SYNC register, and it won't be valid immediately after software write. It can be change only after last configuration valid. 3. Pulse Counter Value include： - Revolution field; - Line field，the width of this bit field depends on RESOLUTION register; - Phase field，the width of this bit field depends on DECODE_MODE register, when: · MODE_AB_4X: 2 Bits，Bit[1:0]; · MODE_AB_2X: 1 Bit，Bit[0]; · MODE_AB_1X: 0 Bit，no Phase field; · MODE_PD_1X: 0 Bit，no Phase field; · MODE_PDF1X: 0 Bit，no Phase field; · MODE_PD_2X: 1 Bit，Bit[0]； · MODE_PDF2X: 1 Bit，Bit[0]; · MODE_UD_1X: 0 Bit，no Phase field; · MODE_UDF1X: 0 Bit，no Phase field; · MODE_UD_2X: 1 Bit，Bit[0]; · MODE_UDF2X: 1 Bit，Bit[0]; · MODE_UVW6X: 3 Bits，Bit[2:0]; · MODE_UVW6Y: 3 Bits，Bit[2:0];."
+      bit_offset: 0
+      bit_size: 32
+fieldset/CNT_CFG:
+  description: Pulse Count Configuration Register.
+  fields:
+    - name: DECODE_MODE
+      description: "Decode Mode: 0: MODE_AB_4X 1: MODE_AB_2X 2: MODE_AB_1X 3: Reserved 4: MODE_PD_1X 5: MODE_PDF1X（Disable checking of direction change when input pulse is valid） 6: MODE_PD_2X 7: MODE_PDF2X（Disable checking of direction change when input pulse is valid） 8: MODE_UD_1X 9: MODE_UDF1X（Disable checking if both channel U and D are valid at the same time） 10: MODE_UD_2X 11: MODE_UDF2X（Disable checking if both channel U and D are valid at the same time） 12: MODE_UVW6X (120°) 13: MODE_UVW6Y ( 60°) 14: Reserved 15: Reserved."
+      bit_offset: 0
+      bit_size: 4
+    - name: BIAS
+      description: Bias compensation, compensation for decoded phase.
+      bit_offset: 4
+      bit_size: 3
+    - name: SEQ
+      description: Change the direction of decoder 0： Disable 1： Enable If enable： In PD Mode：modify the positive direction by using high level in D channel as forward . In UD Mode：modify the positive direction by using pulse in U channel as forward, pulse in D channel as reverse. In ABZ Mode：modify the positive direction by using B channel's phase lead over A channel as forward. In UVW Mode：modify the positive direction by using W channel lead as forward.
+      bit_offset: 8
+      bit_size: 1
+    - name: OVRD
+      description: Software Override Direction 0： Disable 1： Enable.
+      bit_offset: 12
+      bit_size: 1
+    - name: EN
+      description: "Enable Pulse Counter 0： Disable 1： Enable Note: Other registers should be configured before enable this bit."
+      bit_offset: 31
+      bit_size: 1
+fieldset/COUNTER:
+  description: Counter Register.
+  fields:
+    - name: COUNTER
+      description: Counter Value.
+      bit_offset: 0
+      bit_size: 16
+fieldset/CP_CFG:
+  description: Compare and Period Configuration Register.
+  fields:
+    - name: PERIOD
+      description: "Period Value Note: This is a SYNC register, and it won't be valid immediately after change. It can be change only after last configuration valid."
+      bit_offset: 0
+      bit_size: 16
+    - name: COMPARE
+      description: "Compare Value Note: This is a SYNC register, and it won't be valid immediately after change. It can be change only after last configuration valid."
+      bit_offset: 16
+      bit_size: 16
+fieldset/CTRL:
+  description: Pulse Capture Control Register.
+  fields:
+    - name: COUNT_MODE
+      description: "Count Mode - when Bit[0]: 0: Count up 1: Count down - when Bit[1]: 0: Oneshot mode, counter stops upon reaching the PERIOD value (up-count) or 0 (down-count). 1: Period Mode - when Bit[3:2]: 00: Count by internal 32KHz clock 01: Count updates when rising edge 10: Count updates when falling edge."
+      bit_offset: 0
+      bit_size: 4
+    - name: DUMP_MODE
+      description: "Dump Mode, select the time using to update LOW_DUMP(input signal's low level time) and HIGH_DUMP(input signal's high level time): 00: Disable Dump 01: Update at rising edge. (input selection via SELECT bit field) 10: Update at falling edge. (input selected via SELECT bit field) 11: Update when COUNTER counts period done."
+      bit_offset: 8
+      bit_size: 2
+    - name: MATCH_MODE
+      description: "Match Mode Selection. Generate Match Pulse when : 0 : Disable Match Mode; 1 : Reserved; 2 : COUNTER >= COMPARE; 3 : COUNTER <= COMPARE; 4 : HIGH_DUMP >= COMPARE; 5 : HIGH_DUMP <= COMPARE; 6 : LOW_DUMP >= COMPARE; 7 : LOW_DUMP <= COMPARE; 8 : (HIGH_DUMP + LOW_DUMP) >= COMPARE; 9 : (HIGH_DUMP + LOW_DUMP) <= COMPARE; 10 : | HIGH_DUMP - LOW_DUMP | >= COMPARE; 11 : | HIGH_DUMP - LOW_DUMP | <= COMPARE; 12 : | HIGH_DUMP - LOW_DUMP | >= COMPARE and HIGH_DUMP >= LOW_DUMP; 13 : | HIGH_DUMP - LOW_DUMP | <= COMPARE and LOW_DUMP >= HIGH_DUMP; 14 : | HIGH_DUMP - LOW_DUMP | >= COMPARE and HIGH_DUMP <= LOW_DUMP; 15 : | HIGH_DUMP - LOW_DUMP | <= COMPARE and LOW_DUMP <= HIGH_DUMP;."
+      bit_offset: 16
+      bit_size: 4
+    - name: SELECT
+      description: "Select Input for counter: 0: Use WUIO0 as input 1: Use WUIO1 as input 2: Use WUIO2 as input 3: Use WUIO3 as input."
+      bit_offset: 24
+      bit_size: 2
+    - name: EN
+      description: "Enable PCAP counter 0： Disable 1： Enable Note: Other registers should be configured before enable this bit."
+      bit_offset: 31
+      bit_size: 1
+fieldset/DGO_CTRL:
+  description: Control Register.
+  fields:
+    - name: LOWP
+      description: "Bandgap works in low power mode, bandgap function limited 0: bandgap works in normal mode 1: bandgap works in low power mode."
+      bit_offset: 0
+      bit_size: 1
+    - name: LESP
+      description: "Bandgap works in power save mode, bandgap function normally 0: bandgap works in high performance mode 1: bandgap works in power saving mode."
+      bit_offset: 1
+      bit_size: 1
+    - name: RET
+      description: "Retention, retain contents in DGO.GPR[n] register after RSTN (When PMIC has power) 0: Disable 1: Enable."
+      bit_offset: 16
+      bit_size: 1
+fieldset/DGO_RC32K_CFG:
+  description: RC32K CLOCK TRIM Register.
+  fields:
+    - name: CAP_TRIM
+      description: capacitor trim bits.
+      bit_offset: 0
+      bit_size: 9
+    - name: CAPEX6_TRIM
+      description: IRC32K bit 6.
+      bit_offset: 22
+      bit_size: 1
+    - name: CAPEX7_TRIM
+      description: IRC32K bit 7.
+      bit_offset: 23
+      bit_size: 1
+    - name: COUNTER
+      description: "IRC32K trim happened, this bit set by hardware after trim value loaded, and stop load, write 0 will clear this bit and reload trim value 0: irc is not trimmed 1: irc is trimmed."
+      bit_offset: 31
+      bit_size: 1
+fieldset/DGO_TURNOFF:
+  description: Trunoff Control Register.
+  fields:
+    - name: COUNTER
+      description: trunoff counter, counter stops when it counts down to 0, the trunoff occurs when the counter value is 1.
+      bit_offset: 0
+      bit_size: 32
+fieldset/DIRECTION:
+  description: Direction Configuration Register.
+  fields:
+    - name: DIR
+      description: Software Override Direction Value 0： Forward 1： Reverse.
+      bit_offset: 0
+      bit_size: 1
+fieldset/GPR:
+  description: no description available.
+  fields:
+    - name: VALUE
+      description: Value.
+      bit_offset: 0
+      bit_size: 32
+fieldset/HOMING_CFG:
+  description: Homing Configuration Register.
+  fields:
+    - name: HSTATE
+      description: "H-Phase Match State When level mode: Each bit correspond to the level state of the HZBA phase, respectively. When edge mode: If bit3 is 1: Match H-phase rising edge, reverse If bit2 is 1: Match H-phase falling edge, forward If bit1 is 1: Match H-phase falling edge, reverse If bit0 is 1: Match H-phase rising edge, forward."
+      bit_offset: 0
+      bit_size: 4
+    - name: HMODE
+      description: Phase H Mode Selection 0：Disable 1：Edge Mode(Use Edge in HSTATE Register) 2：Level Mode(Match Phase A,B and H) 3：Level Mode(Only Match Phase H).
+      bit_offset: 4
+      bit_size: 2
+    - name: DSTATE
+      description: "Dump Match State When level mode: The remaining bits correspond to the level state of the HZBA phase, respectively. When edge mode: Bit3: H-phase rising edge, reverse Bit2: H-phase falling edge, forward Bit1: H-phase falling edge, reverse Bit0: H-phase rising edge, forward."
+      bit_offset: 8
+      bit_size: 4
+    - name: DMODE
+      description: Dump Mode Selection 0：Disable 1：Edge Mode(Use Edge in DSTATE Register) 2：Level Mode(Match Phase A,B and H) 3：Level Mode(Only Match Phase H).
+      bit_offset: 12
+      bit_size: 2
+    - name: MATCH0_MODE
+      description: "Match Mode for Match0: Mode0 : Disable. Mode1 : Range Match: If CMP0 <= CMP1, match valid when CMP0 <= RNG_CMP_SRC <= CMP1; If CMP0 > CMP1, match valid when CMP0 <= RNG_CMP_SRC or RNG_CMP_SRC <= CMP1; Note: The interrupt will be only available when entry and exit compare, i.e., it is generated only twice, but you can check whether it matches or not through the status bit in register. Mode2 : when the COUNTER value matches the CMP0; Mode3 : when the COUNTER value matches the CMP0; and the direction update value should be the same as the current direction; Mode4: when counting up, the COUNTER value matches the CMP0; Mode5: when counting up, the COUNTER value matches the CMP0; and the direction update value should be the same as the current direction; Mode6: when counting down, the COUNTER value matches the CMP0; Mode7: when counting down, the COUNTER value matches the CMP0; and the direction update value should be the same as the current direction; Direction update value: direction decoded by the decoder according to the Phase (e.g. Phase 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 0 ...... mean forward. Current Direction: direction decoded by the comparator based on the line field in counter."
+      bit_offset: 16
+      bit_size: 3
+    - name: RNG_CMP_SRC
+      description: "Select Compare Source for Comparator 0 in Range Match mode ( Mode1 )： 0: Compare value from counter (Line+Phase), compare when counter updates 1: Compare value from counter (Revolution+Line+Phase), compare when counter updates 2: Compare value from tacho_line(16bits), compare after each tacho 3: Compare value from tacho_time(16bits), compare after each tacho."
+      bit_offset: 20
+      bit_size: 2
+fieldset/IOFILTER:
+  description: no description available.
+  fields:
+    - name: FILTER_LEN
+      description: Filter Length(Base on 32K clock).
+      bit_offset: 0
+      bit_size: 10
+    - name: MODE
+      description: "Filter Mode: 0： Rapid change mode 1： Delay filter mode 2： Stalbe low mode 3： Stable high mode."
+      bit_offset: 16
+      bit_size: 2
+    - name: BYPASS
+      description: Bypass Mode 0： Disable Bypass Mode 1： Enable Bypass Mode, use filter input as result output.
+      bit_offset: 18
+      bit_size: 1
+    - name: INV
+      description: Invert Filter output result.
+      bit_offset: 20
+      bit_size: 1
+    - name: NORM
+      description: Initial output value.
+      bit_offset: 21
+      bit_size: 1
+    - name: IRQMODE
+      description: "Filter IRQ Mode: 0： Disable 1： Level Mode 2： Rising Edge 3： Rising Edge or Falling Edge."
+      bit_offset: 24
+      bit_size: 2
+    - name: EN
+      description: Allow this IO filter channel output 0： Disable 1： Enable.
+      bit_offset: 31
+      bit_size: 1
+fieldset/IRQ0_EN:
+  description: Interrupt 0 Enable Register.
+  fields:
+    - name: WUIO0
+      description: Allow WUIO0 wake-up interrupt request. 0：Disable 1：Enable.
+      bit_offset: 0
+      bit_size: 1
+    - name: WUIO1
+      description: Allow WUIO1 wake-up interrupt request. 0：Disable 1：Enable.
+      bit_offset: 1
+      bit_size: 1
+    - name: WUIO2
+      description: Allow WUIO2 wake-up interrupt request. 0：Disable 1：Enable.
+      bit_offset: 2
+      bit_size: 1
+    - name: WUIO3
+      description: Allow WUIO3 Pin wake-up interrupt request. 0：Disable 1：Enable.
+      bit_offset: 3
+      bit_size: 1
+    - name: WKUP
+      description: Allow WKUP Pin wake-up interrupt request. 0：Disable 1：Enable.
+      bit_offset: 16
+      bit_size: 1
+    - name: CYC
+      description: Allow software counter cycle wake-up interrupt request. 0：Disable 1：Enable.
+      bit_offset: 17
+      bit_size: 1
+fieldset/IRQ0_STS:
+  description: Interrupt 0 Status Register.
+  fields:
+    - name: WUIO0
+      description: WUIO0 wake-up interrupt status. 0： is invalid 1： is valid.
+      bit_offset: 0
+      bit_size: 1
+    - name: WUIO1
+      description: WUIO1 wake-up interrupt status. 0： is invalid 1： is valid.
+      bit_offset: 1
+      bit_size: 1
+    - name: WUIO2
+      description: WUIO2 wake-up interrupt status. 0： is invalid 1： is valid.
+      bit_offset: 2
+      bit_size: 1
+    - name: WUIO3
+      description: WUIO3 Pin wake-up interrupt status. 0： is invalid 1： is valid.
+      bit_offset: 3
+      bit_size: 1
+    - name: WKUP
+      description: WKUP Pin wake-up interrupt status. 0： is invalid 1： is valid.
+      bit_offset: 16
+      bit_size: 1
+    - name: CYC
+      description: software counter cycle wake-up interrupt status. 0： is invalid 1： is valid.
+      bit_offset: 17
+      bit_size: 1
+fieldset/IRQ1_EN:
+  description: Interrupt 1 Enable Register.
+  fields:
+    - name: PCAP0_PERIOD
+      description: Allow PCAP0 interrupt request when period done. 0：Disable 1：Enable.
+      bit_offset: 0
+      bit_size: 1
+    - name: PCAP0_DUMP
+      description: Allow PCAP0 interrupt request when dump events happens. 0：Disable 1：Enable.
+      bit_offset: 1
+      bit_size: 1
+    - name: PCAP0_MATCH
+      description: Allow PCAP0 interrupt request when match events happens. 0：Disable 1：Enable.
+      bit_offset: 2
+      bit_size: 1
+    - name: PCNT0_UPDATE
+      description: Allow pulse counter interrupt request when counter updates. 0：Disable 1：Enable.
+      bit_offset: 16
+      bit_size: 1
+    - name: PCNT0_Z
+      description: Allow pulse counter interrupt request when Phase Z (INDEX) edges or level match events happens. 0：Disable 1：Enable.
+      bit_offset: 17
+      bit_size: 1
+    - name: PCNT0_HOME
+      description: Allow pulse counter interrupt request when Phase h (HOME) edges or level match events happens. 0：Disable 1：Enable.
+      bit_offset: 18
+      bit_size: 1
+    - name: PCNT0_MATCH0
+      description: Allow pulse counter interrupt request when match 0 events happens. 0：Disable 1：Enable.
+      bit_offset: 19
+      bit_size: 1
+    - name: PCNT0_TACHO
+      description: Allow pulse counter interrupt request when tacho done happens. 0：Disable 1：Enable.
+      bit_offset: 21
+      bit_size: 1
+    - name: PCNT0_DECERR
+      description: Allow pulse counter interrupt request when decoder error happens. 0：Disable 1：Enable.
+      bit_offset: 22
+      bit_size: 1
+    - name: PCNT0_SEQERR
+      description: Allow pulse counter interrupt request when phase sequence error happens. 0：Disable 1：Enable.
+      bit_offset: 23
+      bit_size: 1
+fieldset/IRQ1_STS:
+  description: Interrupt 1 Status Register.
+  fields:
+    - name: PCAP0_PERIOD
+      description: PCAP0 interrupt status when period done. 0： is invalid 1： is valid.
+      bit_offset: 0
+      bit_size: 1
+    - name: PCAP0_DUMP
+      description: PCAP0 interrupt status when dump events happens. 0： is invalid 1： is valid.
+      bit_offset: 1
+      bit_size: 1
+    - name: PCAP0_MATCH
+      description: PCAP0 interrupt status when match events happens. 0： is invalid 1： is valid.
+      bit_offset: 2
+      bit_size: 1
+    - name: PCNT0_UPDATE
+      description: pulse counter interrupt status when counter updates. 0： is invalid 1： is valid.
+      bit_offset: 16
+      bit_size: 1
+    - name: PCNT0_Z
+      description: pulse counter interrupt status when Phase Z (INDEX) edges or level match events happens. 0： is invalid 1： is valid.
+      bit_offset: 17
+      bit_size: 1
+    - name: PCNT0_HOME
+      description: pulse counter interrupt status when Phase H (HOME) edges or level match events happens. 0： is invalid 1： is valid.
+      bit_offset: 18
+      bit_size: 1
+    - name: PCNT0_MATCH0
+      description: pulse counter interrupt status when match 0 events happens. 0： is invalid 1： is valid.
+      bit_offset: 19
+      bit_size: 1
+    - name: PCNT0_TACHO
+      description: pulse counter interrupt status when tacho done happens. 0： is invalid 1： is valid.
+      bit_offset: 21
+      bit_size: 1
+    - name: PCNT0_DECERR
+      description: pulse counter interrupt status when decoder error happens. 0： is invalid 1： is valid.
+      bit_offset: 22
+      bit_size: 1
+    - name: PCNT0_SEQERR
+      description: pulse counter interrupt status when phase sequence error happens. 0： is invalid 1： is valid.
+      bit_offset: 23
+      bit_size: 1
+fieldset/PCAP_DUMP:
+  description: DUMP Register.
+  fields:
+    - name: HIGH_DUMP
+      description: "Dump Value: High Level Time(Base on 32K Clock)."
+      bit_offset: 0
+      bit_size: 16
+    - name: LOW_DUMP
+      description: "Dump Value: Low Level Time(Base on 32K Clock)."
+      bit_offset: 16
+      bit_size: 16
+fieldset/PCNT_DUMP:
+  description: DUMP Register.
+  fields:
+    - name: DUMP
+      description: "Dump Result: Save COUNTER value when DUMP match."
+      bit_offset: 0
+      bit_size: 32
+fieldset/PIN_CTRL:
+  description: IO Control Register.
+  fields:
+    - name: WUIO0
+      description: "WUIO pin pull down disable 0: Enable Pull Down 1: Disable Pull Down."
+      bit_offset: 0
+      bit_size: 1
+    - name: WUIO1
+      description: "WUIO pin pull down disable 0: Enable Pull Down 1: Disable Pull Down."
+      bit_offset: 1
+      bit_size: 1
+    - name: WUIO2
+      description: "WUIO pin pull down disable 0: Enable Pull Down 1: Disable Pull Down."
+      bit_offset: 2
+      bit_size: 1
+    - name: WUIO3
+      description: "WUIO pin pull down disable 0: Enable Pull Down 1: Disable Pull Down."
+      bit_offset: 3
+      bit_size: 1
+    - name: WKUP
+      description: "wakeup pin pull down disable 0: Enable Pull Down 1: Disable Pull Down."
+      bit_offset: 16
+      bit_size: 1
+    - name: RSTN
+      description: "resetn pin pull up disable 0: Enable Pull Up 1: Disable Pull Up."
+      bit_offset: 24
+      bit_size: 1
+fieldset/PIN_STS:
+  description: IO Status Register.
+  fields:
+    - name: WUIO0
+      description: WUIO0 pin status.
+      bit_offset: 0
+      bit_size: 1
+    - name: WUIO1
+      description: WUIO1 pin status.
+      bit_offset: 1
+      bit_size: 1
+    - name: WUIO2
+      description: WUIO2 pin status.
+      bit_offset: 2
+      bit_size: 1
+    - name: WUIO3
+      description: WUIO3 pin status.
+      bit_offset: 3
+      bit_size: 1
+    - name: WKUP
+      description: WKUP pin status.
+      bit_offset: 16
+      bit_size: 1
+    - name: RSTN
+      description: RSTN Pin Status.
+      bit_offset: 24
+      bit_size: 1
+    - name: TMOD
+      description: TMOD Pin Status.
+      bit_offset: 31
+      bit_size: 1
+fieldset/RESOLUTION:
+  description: Resolution Configuration Register.
+  fields:
+    - name: RESOLUTION
+      description: "Resolution Value Note：The Field in this register is the same as COUNTER register, so if total line number of one turn is TOTAL_LINES, it should be shifted according to the current DECODE_MODE, and then decrease 1 because it counts from 0, it means when: MODE_AB_4X: RESOLUTION = (TOTAL_LINES - 1) << 2; MODE_AB_2X: RESOLUTION = (TOTAL_LINES - 1) << 1; MODE_AB_1X: RESOLUTION = (TOTAL_LINES - 1) << 0; MODE_PD_1X: RESOLUTION = (TOTAL_LINES - 1) << 0; MODE_PDF1X: RESOLUTION = (TOTAL_LINES - 1) << 0; MODE_PD_2X: RESOLUTION = (TOTAL_LINES - 1) << 1; MODE_PDF2X: RESOLUTION = (TOTAL_LINES - 1) << 1; MODE_UD_1X: RESOLUTION = (TOTAL_LINES - 1) << 0; MODE_UDF1X: RESOLUTION = (TOTAL_LINES - 1) << 0; MODE_UD_2X: RESOLUTION = (TOTAL_LINES - 1) << 1; MODE_UDF2X: RESOLUTION = (TOTAL_LINES - 1) << 1; MODE_UVW6X: RESOLUTION = (TOTAL_LINES - 1) << 3; MODE_UVW6Y: RESOLUTION = (TOTAL_LINES - 1) << 3;."
+      bit_offset: 0
+      bit_size: 32
+fieldset/STS:
+  description: Status Register.
+  fields:
+    - name: MATCH0
+      description: MATCH0 Status 0:invalid 1:valid.
+      bit_offset: 0
+      bit_size: 1
+fieldset/TACHO:
+  description: Tacho Register.
+  fields:
+    - name: TIME
+      description: "Time Result Period Mode: The actual time taken to complete the complete Lines in a specified time. Travel Mode: The actual time taken to complete the specified Lines."
+      bit_offset: 0
+      bit_size: 16
+    - name: LINE
+      description: Line Result Period Mode：count up from 0 when forward; count down from 0 when forward. Travel Mode：count up from 0 when forward; count down from 0xFFFF when forward.
+      bit_offset: 16
+      bit_size: 16
+fieldset/WAKEUP:
+  description: Wakeup Register.
+  fields:
+    - name: COUNTER
+      description: "software wake-up counter，counter stops when it counts down(base on 32KHz clock) to 0, the wakeup occurs when the counter value is 1. wakeup once: write counter value here and set CYCLE register to be 0. wakeup in cycle: write wakeup cycle in CYCLE register."
+      bit_offset: 0
+      bit_size: 32
+fieldset/WKUP_CYC:
+  description: Wakeup Cycle Register.
+  fields:
+    - name: INTERVAL
+      description: interval between wakeups, count by 32KHz clock cycles.
+      bit_offset: 0
+      bit_size: 32
+fieldset/WKUP_EN:
+  description: Wakeup Enable Register.
+  fields:
+    - name: WKUP
+      description: "Allow wake-up via the WKUP pin. 0：Disable 1：Enable Note: wake-up interrupt request shloud be enable at the same time."
+      bit_offset: 0
+      bit_size: 1
+    - name: CYC
+      description: "Allow software wake-up via counter cycle. 0：Disable 1：Enable Note: wake-up interrupt request shloud be enable at the same time."
+      bit_offset: 1
+      bit_size: 1
+    - name: WUIO
+      description: "Allow wake-up via WU00/WU01/WU02/WU03 pins. 0：Disable 1：Enable Note: wake-up interrupt request shloud be enable at the same time."
+      bit_offset: 2
+      bit_size: 1
+    - name: PCAP0
+      description: "Allow wake-up via PCAP0 events. 0：Disable 1：Enable Note: wake-up interrupt request shloud be enable at the same time."
+      bit_offset: 4
+      bit_size: 1
+    - name: PCNT0
+      description: "Allow wake-up via Pulse PCNT0 events. 0：Disable 1：Enable Note: wake-up interrupt request shloud be enable at the same time."
+      bit_offset: 8
+      bit_size: 1
+fieldset/WKUP_STS:
+  description: Wakeup Status Register.
+  fields:
+    - name: WKUP
+      description: "WKUP pin wake-up status. 0: wake-up is invalid 1: wake-up is valid."
+      bit_offset: 0
+      bit_size: 1
+    - name: CYC
+      description: "counter cycle software wake-up status. 0: wake-up is invalid 1: wake-up is valid."
+      bit_offset: 1
+      bit_size: 1
+    - name: WUIO
+      description: "WUIO0/WUIO1/WUIO2/WUIO3 pins wake-up status. 0: wake-up is invalid 1: wake-up is valid."
+      bit_offset: 2
+      bit_size: 1
+    - name: PCAP0
+      description: "PCAP0 events wake-up status. 0: wake-up is invalid 1: wake-up is valid."
+      bit_offset: 4
+      bit_size: 1
+    - name: PCNT0
+      description: "PCNT0 events wake-up status. 0: wake-up is invalid 1: wake-up is valid."
+      bit_offset: 8
+      bit_size: 1

@@ -1,0 +1,177 @@
+block/PCFG:
+  description: PCFG.
+  items:
+    - name: BANDGAP
+      description: BANGGAP control.
+      byte_offset: 0
+      fieldset: BANDGAP
+    - name: LDO1P1
+      description: 1V LDO config.
+      byte_offset: 4
+      fieldset: LDO1P1
+    - name: LDO2P5
+      description: 2.5V LDO config.
+      byte_offset: 8
+      fieldset: LDO2P5
+    - name: WAKE_CAUSE
+      description: Wake up source.
+      byte_offset: 68
+      fieldset: WAKE_CAUSE
+    - name: WAKE_MASK
+      description: Wake up mask.
+      byte_offset: 72
+      fieldset: WAKE_MASK
+    - name: SCG_CTRL
+      description: Clock gate control in PMIC.
+      byte_offset: 76
+      fieldset: SCG_CTRL
+    - name: RC24M
+      description: RC 24M config.
+      byte_offset: 96
+      fieldset: RC24M
+    - name: RC24M_TRACK
+      description: RC 24M track mode.
+      byte_offset: 100
+      fieldset: RC24M_TRACK
+    - name: TRACK_TARGET
+      description: RC 24M track target.
+      byte_offset: 104
+      fieldset: TRACK_TARGET
+    - name: STATUS
+      description: RC 24M track status.
+      byte_offset: 108
+      fieldset: STATUS
+fieldset/BANDGAP:
+  description: BANGGAP control.
+  fields:
+    - name: VBG_P50_TRIM
+      description: Banggap 1.0V output trim value.
+      bit_offset: 0
+      bit_size: 5
+    - name: VBG_P65_TRIM
+      description: Banggap 1.0V output trim value.
+      bit_offset: 8
+      bit_size: 5
+    - name: VBG_1P0_TRIM
+      description: Banggap 1.0V output trim value.
+      bit_offset: 16
+      bit_size: 5
+    - name: VBG_TRIMMED
+      description: "Bandgap trim happened, this bit set by hardware after trim value loaded, and stop load, write 0 will clear this bit and reload trim value 0: bandgap is not trimmed 1: bandgap is trimmed."
+      bit_offset: 31
+      bit_size: 1
+fieldset/LDO1P1:
+  description: 1V LDO config.
+  fields:
+    - name: VOLT
+      description: "LDO output voltage in mV, value valid through 700-1320, , step 20mV. Hardware select voltage no less than target if not on valid steps, with maximum 1320mV. 700: 700mV 720: 720mV . . . 1320:1320mV."
+      bit_offset: 0
+      bit_size: 12
+    - name: ENABLE
+      description: "LDO enable 0: turn off LDO 1: turn on LDO."
+      bit_offset: 16
+      bit_size: 1
+fieldset/LDO2P5:
+  description: 2.5V LDO config.
+  fields:
+    - name: VOLT
+      description: "LDO output voltage in mV, value valid through 2125-2900, step 25mV. Hardware select voltage no less than target if not on valid steps, with maximum 2900mV. 2125: 2125mV 2150: 2150mV . . . 2900:2900mV."
+      bit_offset: 0
+      bit_size: 12
+    - name: ENABLE
+      description: "LDO enable 0: turn off LDO 1: turn on LDO."
+      bit_offset: 16
+      bit_size: 1
+    - name: MUX
+      description: "LDO mux 0: select capless LDO 1: select cap LDO."
+      bit_offset: 17
+      bit_size: 1
+    - name: READY
+      description: "Ready flag, will set 1ms after enabled or voltage change 0: LDO is not ready for use 1: LDO is ready."
+      bit_offset: 27
+      bit_size: 1
+fieldset/RC24M:
+  description: RC 24M config.
+  fields:
+    - name: TRIM_F
+      description: Fine trim for RC24M, bigger value means faster.
+      bit_offset: 0
+      bit_size: 5
+    - name: TRIM_C
+      description: Coarse trim for RC24M, bigger value means faster.
+      bit_offset: 8
+      bit_size: 3
+    - name: RC_TRIMMED
+      description: "RC24M trim happened, this bit set by hardware after trim value loaded, and stop load, write 0 will clear this bit and reload trim value 0: RC is not trimmed 1: RC is trimmed."
+      bit_offset: 31
+      bit_size: 1
+fieldset/RC24M_TRACK:
+  description: RC 24M track mode.
+  fields:
+    - name: TRACK
+      description: "track mode 0: RC24M free running 1: track RC24M to external XTAL."
+      bit_offset: 0
+      bit_size: 1
+    - name: RETURN
+      description: "Retrun default value when XTAL loss 0: remain last tracking value 1: switch to default value."
+      bit_offset: 4
+      bit_size: 1
+    - name: SEL24M
+      description: "Select track reference 0: select 32K as reference 1: select 24M XTAL as reference."
+      bit_offset: 16
+      bit_size: 1
+fieldset/SCG_CTRL:
+  description: Clock gate control in PMIC.
+  fields:
+    - name: SCG
+      description: "control whether clock being gated during PMIC low power flow, 2 bits for each peripheral 00,01: reserved 10: clock is always off 11: clock is always on bit6-7:gpio bit8-9:ioc bit10-11: timer bit12-13:wdog bit14-15:uart."
+      bit_offset: 0
+      bit_size: 32
+fieldset/STATUS:
+  description: RC 24M track status.
+  fields:
+    - name: TRIM_F
+      description: default fine trim value.
+      bit_offset: 0
+      bit_size: 5
+    - name: TRIM_C
+      description: default coarse trim value.
+      bit_offset: 8
+      bit_size: 3
+    - name: EN_TRIM
+      description: "default value takes effect 0: default value is invalid 1: default value is valid."
+      bit_offset: 15
+      bit_size: 1
+    - name: SEL24M
+      description: "track is using XTAL24M 0: track is not using XTAL24M 1: track is using XTAL24M."
+      bit_offset: 16
+      bit_size: 1
+    - name: SEL32K
+      description: "track is using XTAL32K 0: track is not using XTAL32K 1: track is using XTAL32K."
+      bit_offset: 20
+      bit_size: 1
+fieldset/TRACK_TARGET:
+  description: RC 24M track target.
+  fields:
+    - name: TARGET
+      description: Target frequency multiplier of divided source.
+      bit_offset: 0
+      bit_size: 16
+    - name: PRE_DIV
+      description: Divider for reference source.
+      bit_offset: 16
+      bit_size: 16
+fieldset/WAKE_CAUSE:
+  description: Wake up source.
+  fields:
+    - name: CAUSE
+      description: "wake up cause, each bit represents one wake up source, write 1 to clear the register bit 0: wake up source is not active during last wakeup 1: wake up source is active furing last wakeup bit 0: pmic_enable bit 7: UART interrupt bit 8: TMR interrupt bit 9: WDG interrupt bit10: GPIO in PMIC interrupt bit16: batt security interrupt bit17:batt gpio interrupt bit19:rtc interrupt bit31: pin wakeup."
+      bit_offset: 0
+      bit_size: 32
+fieldset/WAKE_MASK:
+  description: Wake up mask.
+  fields:
+    - name: MASK
+      description: "mask for wake up sources, each bit represents one wakeup source 0: allow source to wake up system 1: disallow source to wakeup system bit 0: pmic_enable bit 7: UART interrupt bit 8: TMR interrupt bit 9: WDG interrupt bit10: GPIO in PMIC interrupt bit16: batt security interrupt bit17:batt gpio interrupt bit19:rtc interrupt bit31: pin wakeup."
+      bit_offset: 0
+      bit_size: 32

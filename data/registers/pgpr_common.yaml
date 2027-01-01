@@ -1,0 +1,179 @@
+block/PGPR:
+  description: PGPR0.
+  items:
+    - name: PMIC_GPR00
+      description: Generic control.
+      byte_offset: 0
+      fieldset: PMIC_GPR00
+    - name: PMIC_GPR01
+      description: Generic control.
+      byte_offset: 4
+      fieldset: PMIC_GPR01
+    - name: PMIC_GPR02
+      description: Generic control.
+      byte_offset: 8
+      fieldset: PMIC_GPR02
+    - name: PMIC_GPR03
+      description: Generic control.
+      byte_offset: 12
+      fieldset: PMIC_GPR03
+    - name: PMIC_GPR04
+      description: Generic control.
+      byte_offset: 16
+      fieldset: PMIC_GPR04
+    - name: PMIC_GPR05
+      description: Generic control.
+      byte_offset: 20
+      fieldset: PMIC_GPR05
+    - name: PMIC_GPR06
+      description: Generic control.
+      byte_offset: 24
+      fieldset: PMIC_GPR06
+    - name: PMIC_GPR07
+      description: Generic control.
+      byte_offset: 28
+      fieldset: PMIC_GPR07
+    - name: PMIC_GPR08
+      description: Generic control.
+      byte_offset: 32
+      fieldset: PMIC_GPR08
+    - name: PMIC_GPR09
+      description: Generic control.
+      byte_offset: 36
+      fieldset: PMIC_GPR09
+    - name: PMIC_GPR10
+      description: Generic control.
+      byte_offset: 40
+      fieldset: PMIC_GPR10
+    - name: PMIC_GPR11
+      description: Generic control.
+      byte_offset: 44
+      fieldset: PMIC_GPR11
+    - name: PMIC_GPR12
+      description: Generic control.
+      byte_offset: 48
+      fieldset: PMIC_GPR12
+    - name: PMIC_GPR13
+      description: Generic control.
+      byte_offset: 52
+      fieldset: PMIC_GPR13
+    - name: PMIC_GPR14
+      description: Generic control.
+      byte_offset: 56
+      fieldset: PMIC_GPR14
+    - name: PMIC_GPR15
+      description: Generic control.
+      byte_offset: 60
+      fieldset: PMIC_GPR15
+fieldset/PMIC_GPR00:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR01:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR02:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR03:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR04:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR05:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR06:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR07:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR08:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR09:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR10:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR11:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR12:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR13:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR14:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32
+fieldset/PMIC_GPR15:
+  description: Generic control.
+  fields:
+    - name: GPR
+      description: Generic control.
+      bit_offset: 0
+      bit_size: 32

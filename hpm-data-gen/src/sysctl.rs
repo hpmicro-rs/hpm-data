@@ -66,6 +66,13 @@ static HPM6E00_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
     )
     .expect("Failed to load HPM6E00 sysctl info")
 });
+static HPM5100_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
+    load_sysctl_info_from_header(
+        "HPM5100",
+        HPM_SDK_BASE.join("soc/HPM5100/ip/hpm_sysctl_regs.h"),
+    )
+    .expect("Failed to load HPM5100 sysctl info")
+});
 
 /// Normalize HPM6700 SDK names to 4-char format for consistency with other series.
 /// HPM6700 is the earliest chip in the HPMicro series, so its SDK uses full names.
@@ -107,6 +114,15 @@ impl SysctlInfo {
     // SDK name is 4 char name, like MCT0, CAN0, TMR0, etc.
     // Here, we need to convert peripheral name to SDK name for lookup.
     fn peripheral_name_to_sdk_name(&self, name: &str) -> String {
+        // Chips that expose several DMA instances name them HDMA0/HDMA1 (HPM5100),
+        // and their SYSCTL_RESOURCE_* macros are HDMA0/HDMA1 too. The rewrite below
+        // (HDMA -> DMA0) would turn them into "DMA00"/"DMA01" and never match.
+        if let Some(rest) = name.strip_prefix("HDMA") {
+            if !rest.is_empty() && rest.chars().all(|c| c.is_ascii_digit()) {
+                return name.to_string();
+            }
+        }
+
         let trans: &[(&str, &str)] = &[
             ("MCHTMR", "MCT"),
             ("GPTMR", "TMR"),
@@ -234,6 +250,7 @@ pub fn add_sysctl_from_sdk<P: AsRef<Path>>(
 
     let info = match chip_name {
         n if n.starts_with("HPM53") => &HPM5300_SYSCTL,
+        n if n.starts_with("HPM51") => &HPM5100_SYSCTL,
         n if n.starts_with("HPM5E") => &HPM5E00_SYSCTL,
         n if n.starts_with("HPM62") => &HPM6200_SYSCTL,
         n if n.starts_with("HPM63") => &HPM6300_SYSCTL,
