@@ -1,0 +1,32 @@
+name: HPM5151
+family: HPM5100 Series
+sub_family: HPM5100, Single-core
+packages:
+  - name: HPM5151xPEx
+    package: LQFP100
+    pins: 100
+memory:
+  - address: 0x00000000
+    kind: ram
+    name: ILM
+    size: 256K
+  - address: 0x00200000
+    kind: ram
+    name: DLM
+    size: 128K
+  - address: 0xf0200000
+    kind: ram
+    name: AHB_SRAM
+    size: 32K
+  - address: 0x80000000
+    kind: flash
+    name: XPI0
+    size: 1M
+cores:
+  - name: RV32-IMAFDCPB # D25
+    ip-core: Andes D25F
+    include_peripherals:
+      - "../family/COMMON.yaml"
+      - "../family/HPM5100.yaml"
+    gen_dma_channels:
+      HDMA: 32

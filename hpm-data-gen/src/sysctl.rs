@@ -66,6 +66,13 @@ static HPM6E00_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
     )
     .expect("Failed to load HPM6E00 sysctl info")
 });
+static HPM5100_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
+    load_sysctl_info_from_header(
+        "HPM5100",
+        HPM_SDK_BASE.join("soc/HPM5100/ip/hpm_sysctl_regs.h"),
+    )
+    .expect("Failed to load HPM5100 sysctl info")
+});
 
 /// Normalize HPM6700 SDK names to 4-char format for consistency with other series.
 /// HPM6700 is the earliest chip in the HPMicro series, so its SDK uses full names.
@@ -233,7 +240,9 @@ pub fn add_sysctl_from_sdk<P: AsRef<Path>>(
     let chip_name = &chip.name;
 
     let info = match chip_name {
+        n if n == "HPM53M1" => &HPM5300_SYSCTL,
         n if n.starts_with("HPM53") => &HPM5300_SYSCTL,
+        n if n.starts_with("HPM51") => &HPM5100_SYSCTL,
         n if n.starts_with("HPM5E") => &HPM5E00_SYSCTL,
         n if n.starts_with("HPM62") => &HPM6200_SYSCTL,
         n if n.starts_with("HPM63") => &HPM6300_SYSCTL,

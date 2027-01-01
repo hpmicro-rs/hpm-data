@@ -68,7 +68,9 @@ fn get_interrupts_header_path(chip_name: &str) -> Option<PathBuf> {
 
     let header_path = match chip_name {
         n if n.starts_with("HPM5301") => sdk_path.join("soc/HPM5300/HPM5301/hpm_soc_irq.h"),
+        n if n == "HPM53M1" => sdk_path.join("soc/HPM5300/HPM53M1/hpm_soc_irq.h"),
         n if n.starts_with("HPM53") => sdk_path.join("soc/HPM5300/HPM5361/hpm_soc_irq.h"),
+        n if n.starts_with("HPM51") => sdk_path.join("soc/HPM5100/HPM5151/hpm_soc_irq.h"),
         n if n.starts_with("HPM5E") => sdk_path.join("soc/HPM5E00/HPM5E31/hpm_soc_irq.h"),
         n if n.starts_with("HPM62") => sdk_path.join("soc/HPM6200/HPM6280/hpm_soc_irq.h"),
         n if n.starts_with("HPM63") => sdk_path.join("soc/HPM6300/HPM6360/hpm_soc_irq.h"),

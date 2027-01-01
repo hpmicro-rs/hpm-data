@@ -25,7 +25,9 @@ pub fn add_trgmmux_from_sdk<P: AsRef<Path>>(
     }
 
     let header_file = match chip_name {
+        n if n == "HPM53M1" => sdk_path.join("soc/HPM5300/HPM53M1/hpm_trgmmux_src.h"),
         n if n.starts_with("HPM53") => sdk_path.join("soc/HPM5300/HPM5361/hpm_trgmmux_src.h"),
+        n if n.starts_with("HPM51") => sdk_path.join("soc/HPM5100/HPM5151/hpm_trgmmux_src.h"),
         n if n.starts_with("HPM5E") => sdk_path.join("soc/HPM5E00/HPM5E31/hpm_trgmmux_src.h"),
         n if n.starts_with("HPM62") => sdk_path.join("soc/HPM6200/HPM6280/hpm_trgmmux_src.h"),
         n if n.starts_with("HPM63") => sdk_path.join("soc/HPM6300/HPM6360/hpm_trgmmux_src.h"),

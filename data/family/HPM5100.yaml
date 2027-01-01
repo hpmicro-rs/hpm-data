@@ -1,0 +1,205 @@
+# HPM5100 series (HPM5151)
+# The HPM5151 SVD has these peripherals.
+
+- name: SYSCTL
+  address: 0xF4000000
+  registers:
+    kind: sysctl
+    version: v53
+    block: SYSCTL
+
+- name: PLLCTL
+  address: 0xF40C0000
+  registers:
+    kind: pllctl
+    version: v2
+    block: PLLCTLV2
+
+- name: PDGO
+  address: 0xF4134000
+  registers:
+    kind: pdgo
+    version: v53
+    block: PDGO
+
+- name: PCFG
+  address: 0xF4104000
+  registers:
+    kind: pcfg
+    version: v53
+    block: PCFG
+
+- name: PPOR
+  address: 0xF4100000
+  registers:
+    kind: ppor
+    version: v53
+    block: PPOR
+
+- name: PGPR0
+  address: 0xF4138000
+  registers:
+    kind: pgpr
+    version: common
+    block: PGPR
+
+- name: IOC
+  address: 0xF4040000
+  registers:
+    kind: ioc
+    version: common
+    block: IOC
+
+- name: FGPIO
+  address: 0x00300000
+  registers:
+    kind: gpio
+    version: v53
+    block: GPIO
+
+- name: GPIOM
+  address: 0xF00D8000
+  registers:
+    kind: gpiom
+    version: v67
+    block: GPIOM
+
+- name: OTP
+  address: 0xF00EC000
+  registers:
+    kind: otp
+    version: common
+    block: OTP
+
+- name: HDMA0
+  address: 0xF00C8000
+  registers:
+    kind: dma
+    version: v6e
+    block: DMA
+
+- name: DMAMUX
+  address: 0xF00C4000
+  registers:
+    kind: dmamux
+    version: common
+    block: DMAMUX
+
+- name: MBX0A
+  address: 0xF00A0000
+  registers:
+    kind: mbx
+    version: common
+    block: MBX
+
+- name: GPTMR0
+  address: 0xF0000000
+  registers:
+    kind: tmr
+    version: v6e
+    block: TMR
+
+- name: EWDG0
+  address: 0xF00B0000
+  registers:
+    kind: ewdg
+    version: v53
+    block: EWDG
+
+- name: UART0
+  address: 0xF0040000
+  registers:
+    kind: uart
+    version: v53
+    block: UART
+
+- name: SPI0
+  address: 0xF0070000
+  registers:
+    kind: spi
+    version: v53
+    block: SPI
+
+- name: I2C0
+  address: 0xF0060000
+  registers:
+    kind: i2c
+    version: v53
+    block: I2C
+
+- name: MCAN0
+  address: 0xF0300000
+  registers:
+    kind: mcan
+    version: v53
+    block: MCAN
+
+- name: PTPC
+  address: 0xF037C000
+  registers:
+    kind: ptpc
+    version: common
+    block: PTPC
+
+- name: USB0
+  address: 0xF00F0000
+  registers:
+    kind: usb
+    version: v53
+    block: USB
+
+- name: ADC0
+  address: 0xF0100000
+  registers:
+    kind: adc16
+    version: v6e
+    block: ADC
+
+- name: ACMP0
+  address: 0xF0130000
+  registers:
+    kind: acmp
+    version: v6e
+    block: ACMP
+
+- name: OPAMP0
+  address: 0xF0120000
+  registers:
+    kind: opamp
+    version: v53
+    block: OPAMP
+
+- name: I2S0
+  address: 0xF0140000
+  registers:
+    kind: i2s
+    version: common
+    block: I2S
+
+- name: PWM0
+  address: 0xF0420000
+  registers:
+    kind: pwm
+    version: v53
+    block: PWM
+
+- name: SYNT
+  address: 0xF0464000
+  registers:
+    kind: synt
+    version: v53
+    block: SYNT
+
+- name: TRGM0
+  address: 0xF047C000
+  registers:
+    kind: trgm
+    version: v62
+    block: TRGM
+
+- name: TSNS
+  address: 0xF0090000
+  registers:
+    kind: tsns
+    version: common
+    block: TSNS

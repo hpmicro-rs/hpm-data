@@ -17,6 +17,7 @@ pub fn add_ioc_pins_from_sdk<P: AsRef<Path>>(
 
     let header_file = match chip_name {
         n if n.starts_with("HPM53") => sdk_path.join("soc/HPM5300/ip/hpm_ioc_regs.h"),
+        n if n.starts_with("HPM51") => sdk_path.join("soc/HPM5100/ip/hpm_ioc_regs.h"),
         n if n.starts_with("HPM5E") => sdk_path.join("soc/HPM5E00/ip/hpm_ioc_regs.h"), // HPM5E series
         n if n.starts_with("HPM62") => sdk_path.join("soc/HPM6200/ip/hpm_ioc_regs.h"),
         n if n.starts_with("HPM63") => sdk_path.join("soc/HPM6300/ip/hpm_ioc_regs.h"),
