@@ -114,6 +114,15 @@ impl SysctlInfo {
     // SDK name is 4 char name, like MCT0, CAN0, TMR0, etc.
     // Here, we need to convert peripheral name to SDK name for lookup.
     fn peripheral_name_to_sdk_name(&self, name: &str) -> String {
+        // Chips that expose several DMA instances name them HDMA0/HDMA1 (HPM5100),
+        // and their SYSCTL_RESOURCE_* macros are HDMA0/HDMA1 too. The rewrite below
+        // (HDMA -> DMA0) would turn them into "DMA00"/"DMA01" and never match.
+        if let Some(rest) = name.strip_prefix("HDMA") {
+            if !rest.is_empty() && rest.chars().all(|c| c.is_ascii_digit()) {
+                return name.to_string();
+            }
+        }
+
         let trans: &[(&str, &str)] = &[
             ("MCHTMR", "MCT"),
             ("GPTMR", "TMR"),
@@ -240,7 +249,6 @@ pub fn add_sysctl_from_sdk<P: AsRef<Path>>(
     let chip_name = &chip.name;
 
     let info = match chip_name {
-        n if n == "HPM53M1" => &HPM5300_SYSCTL,
         n if n.starts_with("HPM53") => &HPM5300_SYSCTL,
         n if n.starts_with("HPM51") => &HPM5100_SYSCTL,
         n if n.starts_with("HPM5E") => &HPM5E00_SYSCTL,

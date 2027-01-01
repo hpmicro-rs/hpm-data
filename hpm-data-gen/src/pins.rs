@@ -58,7 +58,9 @@ pub fn add_ioc_pins_from_sdk<P: AsRef<Path>>(
         .collect();
 
     // fix wrong pins
-    if chip_name.starts_with("HPM53") {
+    // HPM5300 (HPM53xx) and HPM5100 (HPM51xx) declare IOC_PAD_PX00..PX07 in the
+    // IOC header, but no iomux/pmic_iomux function exists for them.
+    if chip_name.starts_with("HPM53") || chip_name.starts_with("HPM51") {
         pins = pins
             .into_iter()
             .filter(|p| !p.name.starts_with("PX"))

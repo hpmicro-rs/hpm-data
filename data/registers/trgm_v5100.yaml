@@ -1,0 +1,136 @@
+block/TRGM:
+  description: TRGM0.
+  items:
+    - name: FILTCFG
+      description: no description available.
+      array:
+        len: 48
+        stride: 4
+      byte_offset: 0
+      fieldset: FILTCFG
+    - name: DMACFG
+      description: no description available.
+      array:
+        len: 8
+        stride: 4
+      byte_offset: 1024
+      fieldset: DMACFG
+    - name: GCR
+      description: No description available.
+      byte_offset: 1280
+      fieldset: GCR
+    - name: TRGM_IN
+      description: no description available.
+      array:
+        len: 4
+        stride: 4
+      byte_offset: 1536
+      fieldset: TRGM_IN
+    - name: TRGM_OUT
+      description: no description available.
+      array:
+        len: 5
+        stride: 4
+      byte_offset: 1664
+      fieldset: TRGM_OUT
+    - name: TRGOCFG
+      description: no description available.
+      array:
+        len: 131
+        stride: 4
+      byte_offset: 4096
+      fieldset: TRGOCFG
+fieldset/DMACFG:
+  description: no description available.
+  fields:
+    - name: DMASRCSEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 6
+    - name: DMAMUX_EN
+      description: No description available.
+      bit_offset: 31
+      bit_size: 1
+fieldset/FILTCFG:
+  description: no description available.
+  fields:
+    - name: FILTLEN_BASE
+      description: This bitfields defines the filter counter length.
+      bit_offset: 0
+      bit_size: 9
+    - name: FILTLEN_SHIFT
+      description: No description available.
+      bit_offset: 9
+      bit_size: 3
+    - name: SYNCEN
+      description: set to enable sychronization input signal with TRGM clock.
+      bit_offset: 12
+      bit_size: 1
+    - name: MODE
+      description: This bitfields defines the filter mode 000-bypass; 100-rapid change mode; 101-delay filter mode; 110-stalbe low mode; 111-stable high mode.
+      bit_offset: 13
+      bit_size: 3
+      enum: FILTER_MODE
+    - name: OUTINV
+      description: 1- Filter will invert the output 0- Filter will not invert the output.
+      bit_offset: 16
+      bit_size: 1
+fieldset/GCR:
+  description: No description available.
+  fields:
+    - name: TRGOPEN
+      description: No description available.
+      bit_offset: 0
+      bit_size: 16
+fieldset/TRGM_IN:
+  description: no description available.
+  fields:
+    - name: TRGM_IN
+      description: No description available.
+      bit_offset: 0
+      bit_size: 32
+fieldset/TRGM_OUT:
+  description: no description available.
+  fields:
+    - name: TRGM_OUT
+      description: No description available.
+      bit_offset: 0
+      bit_size: 32
+fieldset/TRGOCFG:
+  description: no description available.
+  fields:
+    - name: TRIGOSEL
+      description: This bitfield selects one of the TRGM inputs as output. 32bit write only(not support 8bit write).
+      bit_offset: 0
+      bit_size: 8
+    - name: REDG2PEN
+      description: 1- The selected input signal rising edge will be convert to an pulse on output. The output pulse can be stably used within the motor control system. When connecting the signal outside the motor system, due to the asynchronization of the clock systems, the clock frequency and signal active length need to be considered.
+      bit_offset: 16
+      bit_size: 1
+    - name: FEDG2PEN
+      description: 1- The selected input signal falling edge will be convert to an pulse on output. The output pulse can be stably used within the motor control system. When connecting the signal outside the motor system, due to the asynchronization of the clock systems, the clock frequency and signal active length need to be considered.
+      bit_offset: 17
+      bit_size: 1
+    - name: OUTINV
+      description: 1- Invert the output.
+      bit_offset: 18
+      bit_size: 1
+enum/FILTER_MODE:
+  description: Filter mode.
+  bit_size: 3
+  variants:
+    - name: BYPASS
+      description: Bypass
+      value: 0
+    - name: RAPID_CHANGE
+      description: Rapid change mode
+      value: 4
+    - name: DELAY
+      description: Delay filter mode
+      value: 5
+    - name: STABLE_LOW
+      description: Stable low mode
+      value: 6
+    - name: STABLE_HIGH
+      description: Stable high mode
+      value: 7
