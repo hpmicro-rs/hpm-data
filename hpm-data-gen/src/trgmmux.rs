@@ -35,6 +35,7 @@ pub fn add_trgmmux_from_sdk<P: AsRef<Path>>(
             sdk_path.join("soc/HPM6700/HPM6750/hpm_trgmmux_src.h")
         }
         n if n.starts_with("HPM6E") => sdk_path.join("soc/HPM6E00/HPM6E80/hpm_trgmmux_src.h"),
+        n if n.starts_with("HPM6P") => sdk_path.join("soc/HPM6P00/HPM6P81/hpm_trgmmux_src.h"),
         _ => anyhow::bail!("Unknown chip: {}", chip_name),
     };
 

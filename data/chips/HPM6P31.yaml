@@ -39,5 +39,7 @@ cores:
   ip-core: Andes D45
   include_peripherals:
   - ../family/COMMON.yaml
+  - ../family/HPM6P00.yaml
   gen_dma_channels:
     HDMA: 32
+    XDMA: 32

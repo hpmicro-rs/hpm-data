@@ -1,0 +1,695 @@
+# HPM6P00 series (HPM6P81) peripheral map, derived from the HPM6P81 SVD.
+# PLIC / PLICSW / MCHTMR come from COMMON.yaml.
+
+- name: FGPIO
+  address: 0x00300000
+  registers:
+    kind: gpio
+    version: v53
+    block: GPIO
+
+- name: GPTMR0
+  address: 0xF0000000
+  registers:
+    kind: tmr
+    version: v6p
+    block: TMR
+
+- name: GPTMR1
+  address: 0xF0004000
+  registers:
+    kind: tmr
+    version: v6p
+    block: TMR
+
+- name: GPTMR2
+  address: 0xF0008000
+  registers:
+    kind: tmr
+    version: v6p
+    block: TMR
+
+- name: GPTMR3
+  address: 0xF000C000
+  registers:
+    kind: tmr
+    version: v6p
+    block: TMR
+
+- name: UART0
+  address: 0xF0040000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART1
+  address: 0xF0044000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART2
+  address: 0xF0048000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART3
+  address: 0xF004C000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART4
+  address: 0xF0050000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART5
+  address: 0xF0054000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART6
+  address: 0xF0058000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: UART7
+  address: 0xF005C000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: I2C0
+  address: 0xF0060000
+  registers:
+    kind: i2c
+    version: v53
+    block: I2C
+
+- name: I2C1
+  address: 0xF0064000
+  registers:
+    kind: i2c
+    version: v53
+    block: I2C
+
+- name: I2C2
+  address: 0xF0068000
+  registers:
+    kind: i2c
+    version: v53
+    block: I2C
+
+- name: I2C3
+  address: 0xF006C000
+  registers:
+    kind: i2c
+    version: v53
+    block: I2C
+
+- name: SPI0
+  address: 0xF0070000
+  registers:
+    kind: spi
+    version: v53
+    block: SPI
+
+- name: SPI1
+  address: 0xF0074000
+  registers:
+    kind: spi
+    version: v53
+    block: SPI
+
+- name: SPI2
+  address: 0xF0078000
+  registers:
+    kind: spi
+    version: v53
+    block: SPI
+
+- name: SPI3
+  address: 0xF007C000
+  registers:
+    kind: spi
+    version: v53
+    block: SPI
+
+- name: CRC
+  address: 0xF0080000
+  registers:
+    kind: crc
+    version: common
+    block: CRC
+
+- name: TSNS
+  address: 0xF0090000
+  registers:
+    kind: tsns
+    version: common
+    block: TSNS
+
+- name: MBX0A
+  address: 0xF00A0000
+  registers:
+    kind: mbx
+    version: common
+    block: MBX
+
+- name: MBX0B
+  address: 0xF00A4000
+  registers:
+    kind: mbx
+    version: common
+    block: MBX
+
+- name: MBX1A
+  address: 0xF00A8000
+  registers:
+    kind: mbx
+    version: common
+    block: MBX
+
+- name: MBX1B
+  address: 0xF00AC000
+  registers:
+    kind: mbx
+    version: common
+    block: MBX
+
+- name: EWDG0
+  address: 0xF00B0000
+  registers:
+    kind: ewdg
+    version: v5100
+    block: EWDG
+
+- name: EWDG1
+  address: 0xF00B4000
+  registers:
+    kind: ewdg
+    version: v5100
+    block: EWDG
+
+- name: EWDG2
+  address: 0xF00B8000
+  registers:
+    kind: ewdg
+    version: v5100
+    block: EWDG
+
+- name: EWDG3
+  address: 0xF00BC000
+  registers:
+    kind: ewdg
+    version: v5100
+    block: EWDG
+
+- name: DMAMUX
+  address: 0xF00C4000
+  registers:
+    kind: dmamux
+    version: common
+    block: DMAMUX
+
+- name: HDMA
+  address: 0xF00C8000
+  registers:
+    kind: dma
+    version: v5100
+    block: DMA
+
+- name: PPI
+  address: 0xF00CC000
+  registers:
+    kind: ppi
+    version: v6p
+    block: PPI
+
+- name: GPIO0
+  address: 0xF00D0000
+  registers:
+    kind: gpio
+    version: v53
+    block: GPIO
+
+- name: GPIO1
+  address: 0xF00D4000
+  registers:
+    kind: gpio
+    version: v53
+    block: GPIO
+
+- name: GPIOM
+  address: 0xF00D8000
+  registers:
+    kind: gpiom
+    version: v67
+    block: GPIOM
+
+- name: LOBS
+  address: 0xF00DC000
+  registers:
+    kind: lobs
+    version: v6e
+    block: LOBS
+
+- name: ADC0
+  address: 0xF0100000
+  registers:
+    kind: adc16
+    version: v6p
+    block: ADC
+
+- name: ADC1
+  address: 0xF0104000
+  registers:
+    kind: adc16
+    version: v6p
+    block: ADC
+
+- name: ADC2
+  address: 0xF0108000
+  registers:
+    kind: adc16
+    version: v6p
+    block: ADC
+
+- name: ADC3
+  address: 0xF010C000
+  registers:
+    kind: adc16
+    version: v6p
+    block: ADC
+
+- name: DAC0
+  address: 0xF0120000
+  registers:
+    kind: dac
+    version: v6p
+    block: DAC
+
+- name: DAC1
+  address: 0xF0124000
+  registers:
+    kind: dac
+    version: v6p
+    block: DAC
+
+- name: ACMP0
+  address: 0xF0130000
+  registers:
+    kind: acmp
+    version: v5100
+    block: ACMP
+
+- name: ACMP1
+  address: 0xF0134000
+  registers:
+    kind: acmp
+    version: v5100
+    block: ACMP
+
+- name: ACMP2
+  address: 0xF0138000
+  registers:
+    kind: acmp
+    version: v5100
+    block: ACMP
+
+- name: ACMP3
+  address: 0xF013C000
+  registers:
+    kind: acmp
+    version: v5100
+    block: ACMP
+
+- name: I2S0
+  address: 0xF0140000
+  registers:
+    kind: i2s
+    version: v5100
+    block: I2S
+
+- name: I2S1
+  address: 0xF0144000
+  registers:
+    kind: i2s
+    version: v5100
+    block: I2S
+
+- name: DAO
+  address: 0xF0150000
+  registers:
+    kind: dao
+    version: v68
+    block: DAO
+
+- name: PDM
+  address: 0xF0154000
+  registers:
+    kind: pdm
+    version: v6e
+    block: PDM
+
+- name: MCAN0
+  address: 0xF0300000
+  registers:
+    kind: mcan
+    version: v53
+    block: MCAN
+
+- name: MCAN1
+  address: 0xF0304000
+  registers:
+    kind: mcan
+    version: v53
+    block: MCAN
+
+- name: MCAN2
+  address: 0xF0308000
+  registers:
+    kind: mcan
+    version: v53
+    block: MCAN
+
+- name: MCAN3
+  address: 0xF030C000
+  registers:
+    kind: mcan
+    version: v53
+    block: MCAN
+
+- name: PTPC
+  address: 0xF037C000
+  registers:
+    kind: ptpc
+    version: common
+    block: PTPC
+
+- name: QEI0
+  address: 0xF0400000
+  registers:
+    kind: qei
+    version: v6p
+    block: QEI
+
+- name: QEI1
+  address: 0xF0404000
+  registers:
+    kind: qei
+    version: v6p
+    block: QEI
+
+- name: QEO0
+  address: 0xF0410000
+  registers:
+    kind: qeo
+    version: v6p
+    block: QEO
+
+- name: QEO1
+  address: 0xF0414000
+  registers:
+    kind: qeo
+    version: v6p
+    block: QEO
+
+- name: PWM0
+  address: 0xF0420000
+  registers:
+    kind: pwmv2
+    version: v6p
+    block: PWMV2
+
+- name: PWM1
+  address: 0xF0424000
+  registers:
+    kind: pwmv2
+    version: v6p
+    block: PWMV2
+
+- name: PWM2
+  address: 0xF0428000
+  registers:
+    kind: pwmv2
+    version: v6p
+    block: PWMV2
+
+- name: PWM3
+  address: 0xF042C000
+  registers:
+    kind: pwmv2
+    version: v6p
+    block: PWMV2
+
+- name: RDC0
+  address: 0xF0440000
+  registers:
+    kind: rdc
+    version: v6e
+    block: RDC
+
+- name: SDM0
+  address: 0xF0450000
+  registers:
+    kind: sdm
+    version: v6p
+    block: SDM
+
+- name: PLB
+  address: 0xF0460000
+  registers:
+    kind: plb
+    version: v6p
+    block: PLB
+
+- name: SYNT
+  address: 0xF0464000
+  registers:
+    kind: synt
+    version: v5100
+    block: SYNT
+
+- name: SEI
+  address: 0xF0470000
+  registers:
+    kind: sei
+    version: v6p
+    block: SEI
+
+- name: TRGM0
+  address: 0xF047C000
+  registers:
+    kind: trgm
+    version: v6p
+    block: TRGM
+
+- name: MTG0
+  address: 0xF0490000
+  registers:
+    kind: mtg
+    version: v6p
+    block: MTG
+
+- name: VSC0
+  address: 0xF04A0000
+  registers:
+    kind: vsc
+    version: v6p
+    block: VSC
+
+- name: CLC0
+  address: 0xF04B0000
+  registers:
+    kind: clc
+    version: v6p
+    block: CLC
+
+- name: ENET0
+  address: 0xF1400000
+  registers:
+    kind: enet
+    version: v6p
+    block: ENET
+
+- name: NTMR0
+  address: 0xF1410000
+  registers:
+    kind: tmr
+    version: v6p
+    block: TMR
+
+- name: USB0
+  address: 0xF1420000
+  registers:
+    kind: usb
+    version: v6p
+    block: USB
+
+- name: FEMC
+  address: 0xF300C000
+  registers:
+    kind: femc
+    version: v6p
+    block: FEMC
+
+- name: XDMA
+  address: 0xF3100000
+  registers:
+    kind: dma
+    version: v5100
+    block: DMA
+
+- name: FFA
+  address: 0xF3108000
+  registers:
+    kind: ffa
+    version: v6e
+    block: FFA
+
+- name: SDP
+  address: 0xF3140000
+  registers:
+    kind: sdp
+    version: v53
+    block: SDP
+
+- name: PSEC
+  address: 0xF3144000
+  registers:
+    kind: psec
+    version: common
+    block: PSEC
+
+- name: PMON
+  address: 0xF3148000
+  registers:
+    kind: pmon
+    version: common
+    block: PMON
+
+- name: RNG
+  address: 0xF314C000
+  registers:
+    kind: rng
+    version: common
+    block: RNG
+
+- name: KEYM
+  address: 0xF3154000
+  registers:
+    kind: keym
+    version: common
+    block: KEYM
+
+- name: OTP
+  address: 0xF3158000
+  registers:
+    kind: otp
+    version: common
+    block: OTP
+
+- name: SYSCTL
+  address: 0xF4000000
+  registers:
+    kind: sysctl
+    version: v6p
+    block: SYSCTL
+
+- name: IOC
+  address: 0xF4040000
+  registers:
+    kind: ioc
+    version: common
+    block: IOC
+
+- name: PLLCTLV2
+  address: 0xF40C0000
+  registers:
+    kind: pllctl
+    version: v2
+    block: PLLCTLV2
+
+- name: PPOR
+  address: 0xF4100000
+  registers:
+    kind: ppor
+    version: v53
+    block: PPOR
+
+- name: PCFG
+  address: 0xF4104000
+  registers:
+    kind: pcfg
+    version: v6e
+    block: PCFG
+
+- name: PIOC
+  address: 0xF4118000
+  registers:
+    kind: ioc
+    version: common
+    block: IOC
+
+- name: PGPIO
+  address: 0xF411C000
+  registers:
+    kind: gpio
+    version: v53
+    block: GPIO
+
+- name: PTMR
+  address: 0xF4120000
+  registers:
+    kind: tmr
+    version: v6p
+    block: TMR
+
+- name: PUART
+  address: 0xF4124000
+  registers:
+    kind: uart
+    version: v6p
+    block: UART
+
+- name: PEWDG
+  address: 0xF4128000
+  registers:
+    kind: ewdg
+    version: v5100
+    block: EWDG
+
+- name: PDGO
+  address: 0xF4134000
+  registers:
+    kind: pdgo
+    version: v53
+    block: PDGO
+
+- name: PGPR0
+  address: 0xF4138000
+  registers:
+    kind: pgpr
+    version: common
+    block: PGPR
+
+- name: PGPR1
+  address: 0xF413C000
+  registers:
+    kind: pgpr
+    version: common
+    block: PGPR

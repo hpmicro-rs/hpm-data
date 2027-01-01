@@ -1,0 +1,463 @@
+block/TRGM:
+  description: TRGM0.
+  items:
+    - name: FILTCFG
+      description: no description available.
+      array:
+        len: 64
+        stride: 4
+      byte_offset: 0
+      fieldset: FILTCFG
+    - name: DMACFG
+      description: no description available.
+      array:
+        len: 8
+        stride: 4
+      byte_offset: 1024
+      fieldset: DMACFG
+    - name: GCR
+      description: No description available.
+      byte_offset: 1280
+      fieldset: GCR
+    - name: ADC_MATRIX_SEL0
+      description: adc matrix select register0.
+      byte_offset: 1344
+      fieldset: ADC_MATRIX_SEL0
+    - name: ADC_MATRIX_SEL1
+      description: adc matrix select register1.
+      byte_offset: 1348
+      fieldset: ADC_MATRIX_SEL1
+    - name: ADC_MATRIX_SEL2
+      description: adc matrix select register2.
+      byte_offset: 1352
+      fieldset: ADC_MATRIX_SEL2
+    - name: DAC_MATRIX_SEL0
+      description: dac matrix select register0.
+      byte_offset: 1408
+      fieldset: DAC_MATRIX_SEL0
+    - name: DAC_MATRIX_SEL1
+      description: dac matrix select register1.
+      byte_offset: 1412
+      fieldset: DAC_MATRIX_SEL1
+    - name: DAC_MATRIX_SEL2
+      description: dac matrix select register2.
+      byte_offset: 1416
+      fieldset: DAC_MATRIX_SEL2
+    - name: DAC_MATRIX_SEL3
+      description: dac matrix select register3.
+      byte_offset: 1420
+      fieldset: DAC_MATRIX_SEL3
+    - name: DAC_MATRIX_SEL4
+      description: dac matrix select register4.
+      byte_offset: 1424
+      fieldset: DAC_MATRIX_SEL4
+    - name: DAC_MATRIX_SEL5
+      description: dac matrix select register5.
+      byte_offset: 1428
+      fieldset: DAC_MATRIX_SEL5
+    - name: DAC_MATRIX_SEL6
+      description: dac matrix select register6.
+      byte_offset: 1432
+      fieldset: DAC_MATRIX_SEL6
+    - name: DAC_MATRIX_SEL7
+      description: dac matrix select register7.
+      byte_offset: 1436
+      fieldset: DAC_MATRIX_SEL7
+    - name: POS_MATRIX_SEL0
+      description: position matrix select register0.
+      byte_offset: 1472
+      fieldset: POS_MATRIX_SEL0
+    - name: POS_MATRIX_SEL1
+      description: position matrix select register0.
+      byte_offset: 1476
+      fieldset: POS_MATRIX_SEL1
+    - name: TRGM_IN
+      description: no description available.
+      array:
+        len: 7
+        stride: 4
+      byte_offset: 1536
+      fieldset: TRGM_IN
+    - name: TRGM_OUT
+      description: no description available.
+      array:
+        len: 7
+        stride: 4
+      byte_offset: 1664
+      fieldset: TRGM_OUT
+    - name: pwm_delay_cfg
+      description: pwm delay chain config register.
+      byte_offset: 2048
+      fieldset: pwm_delay_cfg
+    - name: pwm_calib_cfg
+      description: pwm delay chain calibration control register.
+      byte_offset: 2052
+      fieldset: pwm_calib_cfg
+    - name: pwm_calib_status0
+      description: No description available.
+      byte_offset: 2064
+      fieldset: pwm_calib_status0
+    - name: pwm_calib_status1
+      description: No description available.
+      byte_offset: 2068
+      fieldset: pwm_calib_status1
+    - name: TRGOCFG
+      description: no description available.
+      array:
+        len: 216
+        stride: 4
+      byte_offset: 4096
+      fieldset: TRGOCFG
+fieldset/ADC_MATRIX_SEL0:
+  description: adc matrix select register0.
+  fields:
+    - name: RDC0_ADC0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: RDC0_ADC1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: QEI1_ADC0_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: QEI1_ADC1_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/ADC_MATRIX_SEL1:
+  description: adc matrix select register1.
+  fields:
+    - name: VSC0_ADC0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: VSC0_ADC1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: VSC0_ADC2_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: CLC0_ID_ADC_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/ADC_MATRIX_SEL2:
+  description: adc matrix select register2.
+  fields:
+    - name: CLC0_IQ_ADC_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL0:
+  description: dac matrix select register0.
+  fields:
+    - name: ACMP0_DAC_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: ACMP1_DAC_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: ACMP2_DAC_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: ACMP3_DAC_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL1:
+  description: dac matrix select register1.
+  fields:
+    - name: ACMP4_DAC_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: ACMP5_DAC_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: ACMP6_DAC_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: ACMP7_DAC_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL2:
+  description: dac matrix select register2.
+  fields:
+    - name: PWM0_DAC0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: PWM0_DAC1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: PWM0_DAC2_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: PWM0_DAC3_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL3:
+  description: dac matrix select register3.
+  fields:
+    - name: PWM1_DAC0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: PWM1_DAC1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: PWM1_DAC2_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: PWM1_DAC3_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL4:
+  description: dac matrix select register4.
+  fields:
+    - name: PWM2_DAC0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: PWM2_DAC1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: PWM2_DAC2_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: PWM2_DAC3_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL5:
+  description: dac matrix select register5.
+  fields:
+    - name: PWM3_DAC0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: PWM3_DAC1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: PWM3_DAC2_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: PWM3_DAC3_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL6:
+  description: dac matrix select register6.
+  fields:
+    - name: QEO0_VD_DAC_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: QEO0_VQ_DAC_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: QEO1_VD_DAC_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: QEO1_VQ_DAC_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/DAC_MATRIX_SEL7:
+  description: dac matrix select register7.
+  fields:
+    - name: DAC0_DAC_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: DAC1_DAC_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+fieldset/DMACFG:
+  description: no description available.
+  fields:
+    - name: DMASRCSEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 6
+    - name: DMAMUX_EN
+      description: No description available.
+      bit_offset: 31
+      bit_size: 1
+fieldset/FILTCFG:
+  description: no description available.
+  fields:
+    - name: FILTLEN_BASE
+      description: This bitfields defines the filter counter length.
+      bit_offset: 0
+      bit_size: 9
+    - name: FILTLEN_SHIFT
+      description: No description available.
+      bit_offset: 9
+      bit_size: 3
+    - name: SYNCEN
+      description: set to enable sychronization input signal with TRGM clock.
+      bit_offset: 12
+      bit_size: 1
+    - name: MODE
+      description: This bitfields defines the filter mode 000-bypass; 100-rapid change mode; 101-delay filter mode; 110-stalbe low mode; 111-stable high mode.
+      bit_offset: 13
+      bit_size: 3
+      enum: FILTER_MODE
+    - name: OUTINV
+      description: 1- Filter will invert the output 0- Filter will not invert the output.
+      bit_offset: 16
+      bit_size: 1
+fieldset/GCR:
+  description: No description available.
+  fields:
+    - name: TRGOPEN
+      description: No description available.
+      bit_offset: 0
+      bit_size: 32
+fieldset/POS_MATRIX_SEL0:
+  description: position matrix select register0.
+  fields:
+    - name: SEI_POSIN0_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: SEI_POSIN1_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+    - name: MTG0_POS_SEL
+      description: No description available.
+      bit_offset: 16
+      bit_size: 8
+    - name: QEO0_POS_SEL
+      description: No description available.
+      bit_offset: 24
+      bit_size: 8
+fieldset/POS_MATRIX_SEL1:
+  description: position matrix select register0.
+  fields:
+    - name: QEO1_POS_SEL
+      description: No description available.
+      bit_offset: 0
+      bit_size: 8
+    - name: VSC0_POS_SEL
+      description: No description available.
+      bit_offset: 8
+      bit_size: 8
+fieldset/TRGM_IN:
+  description: no description available.
+  fields:
+    - name: TRGM_IN
+      description: No description available.
+      bit_offset: 0
+      bit_size: 32
+fieldset/TRGM_OUT:
+  description: no description available.
+  fields:
+    - name: TRGM_OUT
+      description: No description available.
+      bit_offset: 0
+      bit_size: 32
+fieldset/TRGOCFG:
+  description: no description available.
+  fields:
+    - name: TRIGOSEL
+      description: This bitfield selects one of the TRGM inputs as output.
+      bit_offset: 0
+      bit_size: 8
+    - name: REDG2PEN
+      description: 1- The selected input signal rising edge will be convert to an pulse on output. The output pulse can be stably used within the motor control system. When connecting the signal outside the motor system, due to the asynchronization of the clock systems, the clock frequency and signal active length need to be considered.
+      bit_offset: 16
+      bit_size: 1
+    - name: FEDG2PEN
+      description: 1- The selected input signal falling edge will be convert to an pulse on output. The output pulse can be stably used within the motor control system. When connecting the signal outside the motor system, due to the asynchronization of the clock systems, the clock frequency and signal active length need to be considered.
+      bit_offset: 17
+      bit_size: 1
+    - name: OUTINV
+      description: 1- Invert the output.
+      bit_offset: 18
+      bit_size: 1
+fieldset/pwm_calib_cfg:
+  description: pwm delay chain calibration control register.
+  fields:
+    - name: CALIB_HW_ENABLE
+      description: hardware calibration enable.
+      bit_offset: 7
+      bit_size: 1
+    - name: CALIB_SW_START
+      description: set to trigger calibration once by software, need to be cleared first before setting it.
+      bit_offset: 15
+      bit_size: 1
+fieldset/pwm_calib_status0:
+  description: No description available.
+  fields:
+    - name: CALIB_ON
+      description: No description available.
+      bit_offset: 31
+      bit_size: 1
+fieldset/pwm_calib_status1:
+  description: No description available.
+  fields:
+    - name: CALIB_RESULT_P
+      description: No description available.
+      bit_offset: 0
+      bit_size: 6
+    - name: CALIB_RESULT_N
+      description: No description available.
+      bit_offset: 8
+      bit_size: 6
+fieldset/pwm_delay_cfg:
+  description: pwm delay chain config register.
+  fields:
+    - name: DELAY_CHAN_CALIB_P_SW
+      description: set none-zero value to use this value as clock high time in delay_chain step value.
+      bit_offset: 0
+      bit_size: 6
+    - name: DELAY_CHAN_CALIB_N_SW
+      description: set none-zero value to use this value as clock low time in delay_chain step value.
+      bit_offset: 8
+      bit_size: 6
+enum/FILTER_MODE:
+  description: Filter mode.
+  bit_size: 3
+  variants:
+    - name: BYPASS
+      description: Bypass
+      value: 0
+    - name: RAPID_CHANGE
+      description: Rapid change mode
+      value: 4
+    - name: DELAY
+      description: Delay filter mode
+      value: 5
+    - name: STABLE_LOW
+      description: Stable low mode
+      value: 6
+    - name: STABLE_HIGH
+      description: Stable high mode
+      value: 7
