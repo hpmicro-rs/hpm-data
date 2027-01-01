@@ -66,6 +66,13 @@ static HPM6E00_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
     )
     .expect("Failed to load HPM6E00 sysctl info")
 });
+static HPM6P00_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
+    load_sysctl_info_from_header(
+        "HPM6P00",
+        HPM_SDK_BASE.join("soc/HPM6P00/ip/hpm_sysctl_regs.h"),
+    )
+    .expect("Failed to load HPM6P00 sysctl info")
+});
 static HPM5100_SYSCTL: LazyLock<SysctlInfo> = LazyLock::new(|| {
     load_sysctl_info_from_header(
         "HPM5100",
@@ -163,20 +170,36 @@ impl SysctlInfo {
         pname
     }
 
+    /// Candidate SDK names for a peripheral: the name itself first, then the
+    /// legacy 4-char rewrite. Some families keep HDMA/XDMA/MCAN in their
+    /// SYSCTL headers while HPM6300/HPM6700 renamed them (DMA0/CAN0), so try both.
+    fn name_candidates(&self, name: &str) -> Vec<String> {
+        let mut out = vec![name.to_string()];
+        let alt = self.peripheral_name_to_sdk_name(name);
+        if alt != name {
+            out.push(alt);
+        }
+        out
+    }
+
     fn get_resource(&self, name: &str) -> Option<u32> {
-        let pname = self.peripheral_name_to_sdk_name(name);
-        self.resources.get(&pname).copied()
+        self.name_candidates(name)
+            .iter()
+            .find_map(|n| self.resources.get(n).copied())
     }
 
     fn get_clock(&self, name: &str) -> Option<u32> {
-        let pname = self.peripheral_name_to_sdk_name(name);
-        self.clocks.get(&pname).copied()
+        self.name_candidates(name)
+            .iter()
+            .find_map(|n| self.clocks.get(n).copied())
     }
 
     fn get_clock_top_resource(&self, name: &str) -> Option<u32> {
-        let pname = self.peripheral_name_to_sdk_name(name);
-        let sdk_clk_top_name = format!("CLK_TOP_{}", pname);
-        self.resources.get(&sdk_clk_top_name).copied()
+        self.name_candidates(name).iter().find_map(|n| {
+            self.resources
+                .get(&format!("CLK_TOP_{}", n))
+                .copied()
+        })
     }
 }
 
@@ -257,7 +280,7 @@ pub fn add_sysctl_from_sdk<P: AsRef<Path>>(
         n if n.starts_with("HPM67") || n.starts_with("HPM64") => &HPM6700_SYSCTL,
         n if n.starts_with("HPM68") => &HPM6800_SYSCTL,
         n if n.starts_with("HPM6E") => &HPM6E00_SYSCTL,
-        n if n.starts_with("HPM6P") => &HPM6300_SYSCTL, // HPM6P series use HPM6300 SYSCTL (need confirmation)
+        n if n.starts_with("HPM6P") => &HPM6P00_SYSCTL,
         _ => anyhow::bail!(
             "Unknown chip: {} - please add mapping in sysctl.rs",
             chip_name
