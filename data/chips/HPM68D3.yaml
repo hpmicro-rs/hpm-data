@@ -31,7 +31,7 @@ memory:
   name: XPI0
   size: 1048576
 cores:
-- name: RV32-IMAFDCPB
+- name: RV32-IMAFDCP
   ip-core: Andes D45
   include_peripherals:
   - ../family/COMMON.yaml
